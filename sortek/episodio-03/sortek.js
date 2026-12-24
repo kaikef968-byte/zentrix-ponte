@@ -157,6 +157,13 @@ function pintarRosto(p) {
     const sy = 0.56 + p.susto * 0.1 + oy * 0.04; // ponta de dentro mais alta = preocupado
     g.strokeStyle = preto; g.lineWidth = 0.1; g.beginPath(); g.moveTo(s * 0.92 + ox * 0.05, sy - 0.2 * p.aflito); g.quadraticCurveTo(s * 0.66 + ox * 0.05, sy + 0.1, s * 0.34 + ox * 0.05, sy + 0.12 * p.aflito); g.stroke();
   }
+  // boca de tristeza ou de susto, so para as cenas que pedem (p.labio); sem ela, o sorriso de sempre
+  if (p.labio) {
+    g.strokeStyle = preto; g.lineWidth = 0.085; g.beginPath();
+    if (p.labio === 'triste') { g.moveTo(-0.34, -0.98); g.quadraticCurveTo(0.02, -0.68, 0.38, -0.96); g.stroke(); }
+    else { g.fillStyle = '#7a1f2b'; g.ellipse(0.02, -0.88, 0.25, 0.27, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#e8606a'; g.beginPath(); g.ellipse(0.02, -1.02, 0.15, 0.09, 0, 0, 7); g.fill(); }
+    return subirRosto(telaRosto);
+  }
   // boca
   g.save(); g.translate(0.17 + ox * 0.04, -0.77); g.rotate(0.2 * p.aflito); const w = 0.56 * p.sorriso, a = p.boca, B = new Path2D();
   B.moveTo(-w, -0.02); B.quadraticCurveTo(0, -0.02 - 0.08 * p.sorriso, w, 0.1); B.quadraticCurveTo(w * 1.12, -0.1 - a * 0.1, w * 0.72, -0.17 - a * 0.22); B.quadraticCurveTo(0, -0.3 - a * 0.34, -w * 0.8, -0.2 - a * 0.16); B.quadraticCurveTo(-w * 1.12, -0.12, -w, -0.02); B.closePath();

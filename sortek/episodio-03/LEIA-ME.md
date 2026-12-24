@@ -1,36 +1,36 @@
-# Sortek — Episódio 3: NÃO TROQUE OS SAPATOS 👟
+# Sortek, Episódio 03: NÃO TROQUE OS SAPATOS
 
-Gerado pelo vigia da ponte no padrao do teste 01, preset leve. Vertical 9:16, 30 quadros por segundo, 115.6 segundos (duracao medida no roteiro).
+Feito em 24/12/2026, à mão em código, no padrão do teste 01 e no preset leve: 18 cenas em 38 tomadas, vertical 1080x1920, 30 quadros por segundo, 115,7 segundos, com narração e legenda palavra por palavra.
 
-Para renderizar, nesta pasta:
+Render completo no PC do Kaique (vídeo integrado): 2 min 15 s. Esta versão entrou no lugar da versão simples e sem som que o vigia tinha gerado.
+
+## Gerar o vídeo
+
+1. Salve a narração em `saida\audio\episodio-03-narracao.mp3`. O link está em `sortek/roteiros/PARA-O-CLAUDE.md` e vence em 26/12/2026. Sem esse arquivo, o vídeo sai mudo.
+2. Nesta pasta:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\render.ps1
+powershell -ExecutionPolicy Bypass -File .\render.ps1 -Ponte
 ```
 
-O video sai em `saida\sortek-episodio-03.mp4` e nao vai para o Git.
+O vídeo sai em `saida\sortek-episodio-03-ponte.mp4` (uns 80 MB). A pasta `saida` não vai para o Git; o vídeo que está na ponte é o `saida-real.mp4`, em 1080x1920 e abaixo de 95 MB.
 
-- O video sai sem som. A legenda segue uma estimativa do ritmo da fala, nao o audio: confira ao juntar a narracao.
-- As cenas sao montadas por palavras-chave do roteiro. O que o gerador nao conhece fica de fora.
-- Nada deve ser postado sem aprovacao do video pronto.
+Outras opções:
 
-| Tempo | Lugar | Cena do roteiro |
-|---|---|---|
-| 0.0 a 4.3 s | rua | Rua colorida, Sortek com tênis vermelho num pé e meia verde listrada no outro, carimbo NÃO TROQUE OS SAPATOS (regra, frame 1). |
-| 4.3 a 8.9 s | rua | Rua errada, carteiro confusa com cartas na mão, placa de rua trocada. |
-| 8.9 a 13.8 s | campinho | Campinho, goleiro pulando para o lado contrário da bola. |
-| 13.8 a 20.7 s | rua | Close nos pés diferentes do Sortek, coroa e capa amarela. |
-| 20.7 a 26.6 s | escola | Portão da escola, crianças rindo e apontando para os pés dele. |
-| 26.6 a 32.7 s | escola | Portão com placa nova da diretora: só entra com os dois sapatos iguais. |
-| 32.7 a 37.0 s | rua | Sortek olhando para os pés e indo embora sem entrar. |
-| 37.0 a 46.1 s | parque | Praça, moeda rolando para longe, pombas voando na cara dele. |
-| 46.1 a 51.3 s | rua | Rua, gente apontando e cochichando, Sortek sozinho. |
-| 51.3 a 61.2 s | bueiro | Atrás do mercado, cachorrinho preso no bueiro aberto, água da chuva subindo. |
-| 61.2 a 67.4 s | alagada | Rua alagada, adultos de sapato igual sem conseguir passar. |
-| 67.4 a 70.1 s | alagada | Sortek amarrando a capa amarela na cintura, olhando as pedras. |
-| 70.1 a 80.6 s | alagada | Pedras na água: tênis vermelho na pedra seca, meia verde na molhada, pulando de pedra em pedra. |
-| 80.6 a 85.6 s | bueiro | Bueiro, Sortek pegando o cachorrinho no colo. |
-| 85.6 a 87.9 s | alagada | Volta pelas pedras com cachorrinho no colo, cidade em silêncio. |
-| 87.9 a 92.9 s | alagada | Calçada, trevo da coroa brilhando, água parando de subir. |
-| 92.9 a 107.5 s | escola | Portão da escola, diretora arrancando a placa, cidade aplaudindo, cachorrinho lambendo a cara dele (validação). |
-| 107.5 a 115.6 s | quarto | Quarto à noite, debaixo da cama, tênis vermelho virado verde também (loop). |
+- `-Quadros cenas`: uma foto de cada tomada. Com `-Ponto 0.1`, pega o começo dela.
+- `-Leve`: cópia de conferência em 720x1280, uns 18 MB.
+- `-Ponte`: o mesmo vídeo em 1080x1920, abaixo de 95 MB, para caber no GitHub.
+- `-Escala 0.5`: rascunho em meia resolução.
+- `-Analise`: mede as pausas da narração e mostra a hora de cada palavra.
+
+## Arquivos
+
+- `cenas.js`: gente, lugares, objetos e tomadas deste episódio.
+- `montagem.js`: começa cada tomada quando a narração chega na frase indicada.
+- `base.js`: gente, lugares e ajudas de cena que vieram dos episódios 01 e 02.
+- `episodio.js`: carimbo, duração e a hora de cada palavra. Os tempos vieram das pausas da voz. A lista `cenas` dele não é usada aqui.
+- `som.js`: lê a narração, encaixa as palavras, grava o som no MP4 e confere o atraso.
+- `sortek.js`: o personagem do teste 01, com duas bocas a mais (triste e susto).
+- `cenario.js`, `mundo.js`, `motor.js`, `filme.js`: cenários, rua, motor 3D e montagem do vídeo.
+
+Nada deve ser postado sem aprovação do Kaique.
