@@ -44,7 +44,8 @@ foreach ($p in $peso) { $ini += [Math]::Round($ac / $soma * $duracao, 3); $ac +=
 # ---------- frases e a qual cena cada uma pertence ----------
 function Split-Frases([string]$fim) { $r = @(); $a = 0; for ($i = 0; $i -lt $palavras.Count; $i++) { if ($palavras[$i] -match $fim -or $i -eq $palavras.Count - 1) { $r += , @($a, $i); $a = $i + 1 } }; , $r }
 $N = $cenasTxt.Count
-$F = Split-Frases '[.?!]"?$'; if ($F.Count -lt $N) { $F = Split-Frases '[.?!,:;]"?$' }; if ($F.Count -lt $N) { $F = Split-Frases '.' }
+# trechos entre pontuacoes: uma frase longa pode cobrir varias cenas, mas cortar no meio dela custa pontos
+$F = Split-Frases '[.?!,:;]"?$'; if ($F.Count -lt $N) { $F = Split-Frases '.' }
 if ($F.Count -lt $N) { throw 'Ha mais cenas do que palavras na narracao.' }
 $S = $F.Count
 function Get-Radicais([string]$s) { @([regex]::Matches((Get-Liso $s), '[a-z]{4,}') | ForEach-Object { $_.Value.Substring(0, [Math]::Min(5, $_.Value.Length)) } | Where-Object { $_ -notin 'sorte', 'dele', 'para', 'quem', 'mais', 'todo', 'cena' } | Select-Object -Unique) }
@@ -54,11 +55,12 @@ if ($radF.Count -ne $S -or $radC.Count -ne $N) { throw 'Falha ao separar as fras
 $pre = New-Object 'double[,]' $N, ($S + 1)   # semelhanca acumulada cena x frase
 for ($k = 0; $k -lt $N; $k++) { for ($j = 0; $j -lt $S; $j++) { $m = 0; foreach ($r in $radF[$j]) { if ($radC[$k] -contains $r) { $m++ } }; $pre[$k, ($j + 1)] = $pre[$k, $j] + $m } }
 $tf = New-Object 'double[]' ($S + 1); for ($j = 0; $j -lt $S; $j++) { $tf[$j] = $ini[$F[$j][0]] }; $tf[$S] = $duracao
+$quebra = New-Object 'double[]' ($S + 1); for ($j = 1; $j -lt $S; $j++) { if ($palavras[$F[$j - 1][1]] -notmatch '(?<!\.\.)[.?!]"?$') { $quebra[$j] = 0.8 } }
 $media = $duracao / $N; $best = New-Object 'double[,]' ($N + 1), ($S + 1); $de = New-Object 'int[,]' ($N + 1), ($S + 1)
 for ($k = 0; $k -le $N; $k++) { for ($j = 0; $j -le $S; $j++) { $best[$k, $j] = -1e9 } }; $best[0, 0] = 0
 for ($k = 1; $k -le $N; $k++) { for ($j = $k; $j -le $S - ($N - $k); $j++) { for ($i = $k - 1; $i -lt $j; $i++) {
   if ($best[($k - 1), $i] -lt -1e8) { continue }
-  $d = ($tf[$j] - $tf[$i]) / $media - 1; $v = $best[($k - 1), $i] + $pre[($k - 1), $j] - $pre[($k - 1), $i] - 0.45 * $d * $d
+  $d = ($tf[$j] - $tf[$i]) / $media - 1; $v = $best[($k - 1), $i] + $pre[($k - 1), $j] - $pre[($k - 1), $i] - 0.45 * $d * $d - $quebra[$j]
   if ($v -gt $best[$k, $j]) { $best[$k, $j] = $v; $de[$k, $j] = $i }
 } } }
 $corte = New-Object 'int[]' ($N + 1); $corte[$N] = $S; for ($k = $N; $k -gt 0; $k--) { $corte[$k - 1] = $de[$k, $corte[$k]] }
