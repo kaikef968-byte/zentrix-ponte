@@ -2,19 +2,22 @@
 #   .\render.ps1                       gera saida\<episodio>.mp4 com o video integrado (sem placa)
 #   .\render.ps1 -SemGpu               usa so o processador: bem mais demorado
 #   .\render.ps1 -Quadros "0,3.8,9.9"  gera so fotos desses segundos
+#   .\render.ps1 -Leve                gera a copia leve 720x1280, abaixo de 20 MB, para conferencia
 #   .\render.ps1 -Segundos 1           gera so o comeco, para teste rapido
-param([string]$Quadros = '', [double]$Escala = 1, [double]$Segundos = 0, [switch]$SemGpu, [int]$ParadoMin = 5, [int]$LimiteMin = 480)
+param([string]$Quadros = '', [string]$Ponto = '0.6', [switch]$Analise, [double]$Escala = 1, [double]$Segundos = 0, [switch]$SemGpu, [switch]$Leve, [int]$ParadoMin = 5, [int]$LimiteMin = 480)
 $ErrorActionPreference = 'Stop'
 $inv = [Globalization.CultureInfo]::InvariantCulture
-$nome = 'sortek-episodio-02' + $(if ($Segundos -gt 0) { '-parcial' }) + '.mp4'
+$nome = 'sortek-episodio-02' + $(if ($Leve) { '-leve' }) + $(if ($Segundos -gt 0) { '-parcial' }) + '.mp4'
 $saida = Join-Path $PSScriptRoot 'saida'
 New-Item -ItemType Directory -Force $saida | Out-Null
 $nav = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $nav) { throw 'Nao achei Chrome nem Edge.' }
-$modo = if ($Quadros) { "quadros=$Quadros" } else { 'render=1' + $(if ($Segundos -gt 0) { '&segundos=' + $Segundos.ToString($inv) }) }
+$modo = if ($Quadros) { "quadros=$Quadros&ponto=$Ponto" } else { 'render=1' + $(if ($Segundos -gt 0) { '&segundos=' + $Segundos.ToString($inv) }) }
+if ($Analise) { $modo = 'quadros=0&analise=1' }
+if ($Leve) { $Escala = 2 / 3; $modo += '&taxa=1050000' }
 if (-not $SemGpu) { $modo += '&gpu=1' }
 $perfil = Join-Path $env:TEMP ('sortek-' + [guid]::NewGuid().ToString('N'))
-$arqs = 'index.html', 'motor.js', 'mundo.js', 'sortek.js', 'cenario.js', 'episodio.js', 'filme.js'
+$arqs = 'index.html', 'motor.js', 'mundo.js', 'sortek.js', 'cenario.js', 'episodio.js', 'base.js', 'cenas.js', 'montagem.js', 'som.js', 'filme.js'
 # pede ao Windows uma porta livre
 $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 0); $l.Start(); $Porta = $l.LocalEndpoint.Port; $l.Stop()
 $srv = New-Object Net.HttpListener
@@ -50,7 +53,10 @@ try {
       }
     } else {
       $pedido = if ($rota -eq '/') { 'index.html' } else { $rota.TrimStart('/') }
-      if ($arqs -contains $pedido) {
+      $narracao = Join-Path $saida 'audio\episodio-02-narracao.mp3'
+      if ($pedido -eq 'narracao.mp3' -and (Test-Path $narracao)) {
+        $d = [IO.File]::ReadAllBytes($narracao); $c.Response.ContentType = 'audio/mpeg'; $c.Response.OutputStream.Write($d, 0, $d.Length)
+      } elseif ($arqs -contains $pedido) {
         $d = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot $pedido))
         $c.Response.ContentType = if ($pedido -like '*.js') { 'text/javascript; charset=utf-8' } else { 'text/html; charset=utf-8' }
         $c.Response.OutputStream.Write($d, 0, $d.Length)
