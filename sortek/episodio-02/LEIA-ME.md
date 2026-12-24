@@ -13,12 +13,13 @@ Render completo no PC do Kaique (vídeo integrado): 2 min 14 s. Esta versão ent
 powershell -ExecutionPolicy Bypass -File .\render.ps1
 ```
 
-O vídeo sai em `saida\sortek-episodio-02.mp4` (uns 121 MB). A pasta `saida` não vai para o Git.
+O vídeo sai em `saida\sortek-episodio-02.mp4` (uns 121 MB). A pasta `saida` não vai para o Git; o vídeo que está na ponte é o `saida-real.mp4`, em 1080x1920 e abaixo de 95 MB.
 
 Outras opções:
 
 - `-Quadros cenas`: uma foto de cada tomada. Com `-Ponto 0.1`, pega o começo dela.
 - `-Leve`: cópia de conferência em 720x1280, uns 18 MB.
+- `-Ponte`: o mesmo vídeo em 1080x1920, abaixo de 95 MB, para caber no GitHub.
 - `-Escala 0.5`: rascunho em meia resolução.
 - `-Analise`: mede as pausas da narração e mostra a hora de cada palavra.
 
