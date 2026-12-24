@@ -177,7 +177,7 @@ function montarMundo() {
 }
 
 function desenharMundo(t, tPulo, tPouso) {
-  const I = M.id(), o = [{ peca: W.fixo, m: I }, { peca: W.grama, m: I, semSombra: true }, { peca: W.flores, m: I }, { peca: W.nuvens, m: M.t(t * 0.35, 0, 0), semSombra: true }];
+  const I = M.id(), o = [{ peca: W.fixo, m: I, fixa: true }, { peca: W.grama, m: I, semSombra: true }, { peca: W.flores, m: I, fixa: true }, { peca: W.nuvens, m: M.t(t * 0.35, 0, 0), semSombra: true }];
   for (const c of W.queda) {
     const y = ((c.y - c.v * t) % 20 + 20) % 20; const x = c.x + Math.sin(t * 1.3 + c.f) * 0.8, z = c.z + Math.cos(t + c.f) * 0.4; if (Math.abs(x) < 4.6 && z > -14 || z > 7) continue; // nada na frente do Sortek
     o.push({ peca: c.q ? W.trevo4 : W.trevo3, m: M.de(M.t(x, y, z), M.ry(t * c.g * 1.6 + c.f), M.rx(Math.sin(t * 1.7 + c.f) * 0.7), M.rz(t * c.g * 1.2 + c.f), M.s(c.s * Math.min(1, y * 2, (20 - y)))) });

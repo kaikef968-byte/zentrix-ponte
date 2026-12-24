@@ -64,16 +64,16 @@ function montarMP4(am, desc, w, h, fps) {
           cx('stbl', cx('stsd', u32(0, 1), avc1), cx('stts', u32(0, 1, am.length, d)), cx('stss', u32(0, chaves.length, ...chaves)), cx('stsc', u32(0, 1, 1, am.length, 1)), cx('stsz', u32(0, 0, am.length, ...am.map(a => a.d.length))), cx('stco', u32(0, 1, off)))))));
   const off = ftyp.length + moov(0).length + 8; return new Blob([ftyp, moov(off), cx('mdat', ...am.map(a => a.d))], { type: 'video/mp4' });
 }
-async function exportar(cv, aviso, total = QUADROS) {
+async function exportar(cv, aviso, total = QUADROS, gpu = false) {
   if (!window.VideoEncoder) throw new Error('Este navegador não tem WebCodecs. Use Chrome ou Edge atualizado.');
-  let desc = null, erro = null, ult = -1; const am = [], base = { codec: 'avc1.640028', width: LARG, height: ALT, bitrate: 16e6, framerate: FPS, latencyMode: 'quality', avc: { format: 'avc' } };
-  let cfg = null; for (const hw of ['prefer-software', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.420028']) if (!cfg) { const c = { ...base, codec, hardwareAcceleration: hw }; if ((await VideoEncoder.isConfigSupported(c).catch(() => ({}))).supported) cfg = c; }
+  let desc = null, erro = null, ult = -1; const am = [], base = { codec: 'avc1.640028', width: LARG, height: ALT, bitrate: Math.round(16e6 * Math.max(0.3, LARG * ALT / (1080 * 1920))), framerate: FPS, latencyMode: 'quality', avc: { format: 'avc' } };
+  let cfg = null; for (const hw of [...(gpu ? ['prefer-hardware'] : []), 'prefer-software', 'no-preference']) for (const codec of ['avc1.640028', 'avc1.4d0028', 'avc1.420028']) if (!cfg) { const c = { ...base, codec, hardwareAcceleration: hw }; if ((await VideoEncoder.isConfigSupported(c).catch(() => ({}))).supported) cfg = c; }
   if (!cfg) throw new Error('Nenhum codificador H.264 disponível neste navegador.');
   const enc = new VideoEncoder({ error: e => erro = e, output: (c, m) => { if (m && m.decoderConfig && m.decoderConfig.description) { const x = m.decoderConfig.description; desc = new Uint8Array(ArrayBuffer.isView(x) ? x.buffer.slice(x.byteOffset, x.byteOffset + x.byteLength) : x.slice(0)); } if (c.timestamp <= ult) erro = new Error('Quadros fora de ordem'); ult = c.timestamp; const d = new Uint8Array(c.byteLength); c.copyTo(d); am.push({ d, chave: c.type === 'key' }); } });
   enc.configure(cfg);
   for (let i = 0; i < total; i++) {
     if (erro) throw erro; quadro(i / FPS); const f = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); enc.encode(f, { keyFrame: i % FPS === 0 }); f.close();
-    await aviso(i + 1); while (enc.encodeQueueSize > 3) await new Promise(r => setTimeout(r, 5)); await new Promise(r => setTimeout(r));
+    await aviso(i + 1); while (enc.encodeQueueSize > 3) await new Promise(r => setTimeout(r, 1));
   }
   await enc.flush(); if (erro) throw erro; if (am.length !== total) throw new Error(`Saíram ${am.length} de ${total} quadros`); return montarMP4(am, desc, LARG, ALT, FPS);
 }
@@ -91,7 +91,7 @@ async function exportar(cv, aviso, total = QUADROS) {
     }
     if (arg.has('render')) {
       const x = gl.getExtension('WEBGL_debug_renderer_info'); await manda('/log', 'Desenhando com: ' + (x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'WebGL2'));
-      const total = Math.min(QUADROS, Math.round((parseFloat(arg.get('segundos')) || DURACAO) * FPS)), v = await exportar(cv, async n => { if (n % 10 === 0) await manda('/log', `quadro ${n}/${total}`); }, total); await manda('/video', v); return void await manda('/fim', 'ok');
+      const total = Math.min(QUADROS, Math.round((parseFloat(arg.get('segundos')) || DURACAO) * FPS)), v = await exportar(cv, async n => { if (n % 10 === 0) await manda('/log', `quadro ${n}/${total}`); }, total, arg.has('gpu')); await manda('/video', v); return void await manda('/fim', 'ok');
     }
     let ocupado = false, ini = performance.now();
     const gira = () => { if (!ocupado) quadro(((performance.now() - ini) / 1000) % DURACAO); requestAnimationFrame(gira); }; gira(); info.textContent = 'Prévia ao vivo';

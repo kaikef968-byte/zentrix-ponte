@@ -295,6 +295,7 @@ function iniciarMotor(cv) {
   T.vazio = gl.createVertexArray();
   T.sz = textura(TAM_SOMBRA, TAM_SOMBRA, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, L);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); T.fs = alvo(null, T.sz);
+  T.szFixa = textura(TAM_SOMBRA, TAM_SOMBRA, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, N); T.fsFixa = alvo(null, T.szFixa); T.fixaPronta = false;
   const am = Math.min(4, gl.getInternalformatParameter(gl.RENDERBUFFER, gl.RGBA16F, gl.SAMPLES)[0] || 0);
   T.fm = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, T.fm);
   for (const [f, a] of [[gl.RGBA16F, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]]) {
@@ -313,14 +314,18 @@ function subirRosto(cv) {
 const DIR_SOL = V.norm([-0.62, 1.0, 0.72]);
 function desenhar(lista, cam, tempo, fade = 1) {
   const c = [0, 3, -9], vs = M.mul(M.orto(27, 27, 1, 120), M.olhar(V.add(c, V.mul(DIR_SOL, 60)), c, [0, 1, 0]));
-  const passe = (pr, vp, sombra) => {
+  const passe = (pr, vp, sombra, fixa) => {
     gl.useProgram(pr.p); gl.uniformMatrix4fv(pr.u.uVP, false, vp); if (pr.u.uSol) gl.uniformMatrix4fv(pr.u.uSol, false, vs); gl.uniform1f(pr.u.uT, tempo);
-    for (const d of lista) { if (sombra && d.semSombra) continue; gl.uniformMatrix4fv(pr.u.uM, false, d.m); gl.bindVertexArray(d.peca.va); gl.drawElements(gl.TRIANGLES, d.peca.n, gl.UNSIGNED_INT, 0); }
+    for (const d of lista) { if (sombra && (d.semSombra || !!d.fixa !== fixa)) continue; gl.uniformMatrix4fv(pr.u.uM, false, d.m); gl.bindVertexArray(d.peca.va); gl.drawElements(gl.TRIANGLES, d.peca.n, gl.UNSIGNED_INT, 0); }
   };
   const tex = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); };
   // 1. sombra do sol
-  gl.bindFramebuffer(gl.FRAMEBUFFER, T.fs); gl.viewport(0, 0, TAM_SOMBRA, TAM_SOMBRA); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.clear(gl.DEPTH_BUFFER_BIT);
-  gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3); passe(P.sombra, vs, true); gl.disable(gl.POLYGON_OFFSET_FILL);
+  // a sombra da rua e calculada uma vez so e copiada; a cada quadro entra apenas o que se mexe
+  gl.viewport(0, 0, TAM_SOMBRA, TAM_SOMBRA); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 3);
+  if (!T.fixaPronta) { gl.bindFramebuffer(gl.FRAMEBUFFER, T.fsFixa); gl.clear(gl.DEPTH_BUFFER_BIT); passe(P.sombra, vs, true, true); T.fixaPronta = true; }
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, T.fsFixa); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, T.fs);
+  gl.blitFramebuffer(0, 0, TAM_SOMBRA, TAM_SOMBRA, 0, 0, TAM_SOMBRA, TAM_SOMBRA, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, T.fs); passe(P.sombra, vs, true, false); gl.disable(gl.POLYGON_OFFSET_FILL);
   // 2. cena
   const n = 1, f = 220, asp = LARG / ALT, tg = Math.tan(cam.fov / 2), up = [Math.sin(cam.rola || 0), Math.cos(cam.rola || 0), 0];
   const vp = M.mul(M.persp(cam.fov, asp, n, f), M.olhar(cam.olho, cam.alvo, up));

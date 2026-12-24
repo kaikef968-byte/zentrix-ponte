@@ -16,7 +16,8 @@ O vídeo sai em `saida\sortek-teste-01.mp4`. Essa pasta não vai para o Git.
 | Opção | O que faz |
 |---|---|
 | nenhuma | Render sem GPU, só no processador. Estimativa de 20 minutos num Ryzen 5 5600GT |
-| `-Gpu` | Usa a placa de vídeo. Cerca de 20 segundos na mesma máquina |
+| `-Gpu` | Usa o vídeo da máquina, placa ou integrado. Menos de 20 segundos no mesmo Ryzen, sem placa separada |
+| `-Gpu -Rascunho` | Meia resolução, para aprovar as cenas antes do vídeo final |
 | `-Quadros "0,3.8,9.9"` | Gera só fotos desses segundos |
 | `-Segundos 1` | Gera só o começo, para teste rápido |
 

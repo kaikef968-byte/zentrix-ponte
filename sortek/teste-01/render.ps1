@@ -2,15 +2,19 @@
 #   .\render.ps1                       gera saida\sortek-teste-01.mp4
 #   .\render.ps1 -Quadros "0,3.8,9.9"  gera so fotos desses segundos
 #   .\render.ps1 -Segundos 1           gera so o comeco, para teste rapido
-#   .\render.ps1 -Gpu                  usa a placa de video, mais rapido
-param([string]$Quadros = '', [double]$Escala = 1, [double]$Segundos = 10, [switch]$Gpu, [int]$Porta = 8765, [int]$LimiteMin = 60)
+#   .\render.ps1 -Gpu                  usa o video da maquina (placa ou integrado), bem mais rapido
+#   .\render.ps1 -Gpu -Rascunho        meia resolucao, para aprovar as cenas antes do final
+param([string]$Quadros = '', [double]$Escala = 1, [double]$Segundos = 10, [switch]$Gpu, [switch]$Rascunho, [int]$Porta = 8765, [int]$LimiteMin = 60)
 $ErrorActionPreference = 'Stop'
+if ($Rascunho) { $Escala = 0.5 }
+$nome = 'sortek-teste-01' + $(if ($Segundos -lt 10) { '-parcial' }) + $(if ($Rascunho) { '-rascunho' }) + '.mp4'
 $saida = Join-Path $PSScriptRoot 'saida'
 New-Item -ItemType Directory -Force $saida | Out-Null
 $nav = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $nav) { throw 'Nao achei Chrome nem Edge.' }
 $esc = $Escala.ToString([Globalization.CultureInfo]::InvariantCulture)
 $modo = if ($Quadros) { "quadros=$Quadros" } else { 'render=1&segundos=' + $Segundos.ToString([Globalization.CultureInfo]::InvariantCulture) }
+if ($Gpu) { $modo += '&gpu=1' }
 $perfil = Join-Path $env:TEMP ('sortek-' + [guid]::NewGuid().ToString('N'))
 $arqs = @{ '/' = 'index.html'; '/index.html' = 'index.html'; '/motor.js' = 'motor.js'; '/mundo.js' = 'mundo.js'; '/sortek.js' = 'sortek.js'; '/filme.js' = 'filme.js' }
 $srv = New-Object Net.HttpListener
@@ -33,7 +37,7 @@ try {
       switch ($rota) {
         '/log'   { Write-Output ('[{0:mm\:ss}] {1}' -f $relogio.Elapsed, (& $texto)) }
         '/foto'  { $t = ([double]::Parse($c.Request.QueryString['t'], [Globalization.CultureInfo]::InvariantCulture) * 100).ToString('0000'); $f = Join-Path $saida "quadro-$t.png"; [IO.File]::WriteAllBytes($f, $m.ToArray()); Write-Output $f }
-        '/video' { $f = Join-Path $saida $(if ($Segundos -lt 10) { 'sortek-teste-01-parcial.mp4' } else { 'sortek-teste-01.mp4' }); [IO.File]::WriteAllBytes($f, $m.ToArray()); Write-Output ('{0} ({1:N1} MB)' -f $f, ($m.Length / 1MB)) }
+        '/video' { $f = Join-Path $saida $nome; [IO.File]::WriteAllBytes($f, $m.ToArray()); Write-Output ('{0} ({1:N1} MB)' -f $f, ($m.Length / 1MB)) }
         '/erro'  { $falha = & $texto; $fim = $true }
         '/fim'   { $fim = $true }
       }
