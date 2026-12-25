@@ -77,7 +77,6 @@ function limitar(x, teto) { // segura os picos sem estalar
   for (let i = 0; i < x.length; i++) { const a = i / H | 0, f = i / H - a; x[i] = lim(x[i] * (m[a] * (1 - f) + m[Math.min(n, a + 1)] * f), -teto, teto); } return x;
 }
 const EFEITOS = {
-  whoosh: [0.5, (t, r, e) => { const k = t / 0.5; e.a = (e.a || 0) + (0.04 + 0.3 * Math.sin(k * PI)) * (r - (e.a || 0)); e.b = (e.b || 0) + 0.03 * (e.a - (e.b || 0)); return (e.a - e.b) * Math.sin(k * PI) ** 2 * 0.42; }],
   pop: [0.14, t => Math.sin(2 * PI * (900 * t - 2300 * t * t)) * Math.exp(-t * 26) * 0.34],
   ding: [1.1, t => (Math.sin(2 * PI * 1318.5 * t) + 0.5 * Math.sin(2 * PI * 1975.5 * t) + 0.25 * Math.sin(2 * PI * 3951 * t)) * Math.exp(-t * 5.5) * Math.min(1, t * 400) * 0.16],
   tensao: [1.6, (t, r) => { const k = t / 1.6; return (Math.sin(2 * PI * 73.4 * t) + Math.sin(2 * PI * 77.8 * t) + 0.5 * Math.sin(2 * PI * 146.8 * t) + 0.3 * Math.sin(2 * PI * 311 * t) * (0.5 + 0.5 * Math.sin(t * 50))) * Math.sin(k * PI) * 0.14; }],
@@ -89,13 +88,13 @@ const EFEITOS = {
   vento: [1.5, (t, r, e) => { const k = t / 1.5, c = 0.03 + 0.05 * (1 + Math.sin(t * 7)); e.a = (e.a || 0) + c * (r - (e.a || 0)); e.b = (e.b || 0) + 0.015 * (e.a - (e.b || 0)); return (e.a - e.b) * Math.sin(k * PI) * 0.62; }],
   volta: [1.3, t => { const k = t / 1.3; return (Math.sin(2 * PI * 659.3 * t) + 0.6 * Math.sin(2 * PI * 987.8 * t) + 0.5 * Math.sin(2 * PI * 164.8 * t)) * k ** 3 * Math.min(1, (1 - k) * 30) * 0.2; }]
 };
-// lista de efeitos: 2 na abertura, whoosh em cada troca de cena e os marcados nas tomadas
+// lista de efeitos: 2 na abertura e os marcados nas tomadas. A troca de cena não tem som: 'mudo' só guarda o lugar, para o pop e o ding não encostarem nela
 function pontosDeSom() {
   const P = [['impacto', 0.02], ['ding', Math.min(1.3, C[0].planos[1] ? C[0].planos[1].ini : 1.3)]];
-  C.forEach((c, i) => { if (i && c.cena !== C[i - 1].cena) P.push(['whoosh', c.ini - 0.2]); if (c.op.fx) for (const f of c.op.fx.split(',')) { const [n, k] = f.split('@'); if (!EFEITOS[n]) throw new Error('Efeito desconhecido: ' + n); P.push([n, c.ini + c.dur * (+k || 0)]); } });
+  C.forEach((c, i) => { if (i && c.cena !== C[i - 1].cena) P.push(['mudo', c.ini - 0.2]); if (c.op.fx) for (const f of c.op.fx.split(',')) { const [n, k] = f.split('@'); if (n !== 'mudo' && !EFEITOS[n]) throw new Error('Efeito desconhecido: ' + n); P.push([n, c.ini + c.dur * (+k || 0)]); } });
   P.push(['volta', EP.duracao - 1.32]);
   // enxuga: o efeito leve (pop, ding) cai quando já tem outro por perto
-  return P.filter(([n, t], i) => !((n === 'pop' && P.some((q, j) => j !== i && Math.abs(q[1] - t) < 2.6 && (q[0] !== 'pop' || j < i))) || (n === 'ding' && i > 1 && P.some((q, j) => j !== i && q[0] !== 'pop' && Math.abs(q[1] - t) < 1.1))));
+  return P.filter(([n, t], i) => !((n === 'pop' && P.some((q, j) => j !== i && Math.abs(q[1] - t) < 2.6 && (q[0] !== 'pop' || j < i))) || (n === 'ding' && i > 1 && P.some((q, j) => j !== i && q[0] !== 'pop' && Math.abs(q[1] - t) < 1.1)))).filter(([n]) => n !== 'mudo');
 }
 function camaDeSom(n) {
   const x = new Float32Array(n), tempo = 0.56, comp = tempo * 4, FELIZ = [[0, 7, 12, 16], [-5, 7, 11, 14], [-3, 9, 12, 16], [-7, 5, 9, 12]], TENSO = [[-3, 4, 9, 12], [-4, 3, 8, 11], [-3, 4, 9, 13], [-5, 2, 8, 11]], NOITE_ = [[-3, 9, 12, 16], [-7, 5, 9, 12], [0, 7, 12, 16], [-5, 7, 11, 14]];
