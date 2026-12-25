@@ -1,0 +1,1901 @@
+{
+ "audio": "/home/hatch/workspace/producao-24-12/bento/narracao.wav",
+ "duracao_s": 105.31,
+ "speed": 1.2,
+ "ppm": 173.2,
+ "voz": "Supertonic local M2 speed 1.2 bloco continuo",
+ "batimento_pct": 94.5,
+ "blocos": [
+  {
+   "bloco": 1,
+   "frases": [
+    1,
+    8
+   ],
+   "inicio": 0.0,
+   "fim": 17.144
+  },
+  {
+   "bloco": 2,
+   "frases": [
+    9,
+    15
+   ],
+   "inicio": 17.294,
+   "fim": 31.798
+  },
+  {
+   "bloco": 3,
+   "frases": [
+    16,
+    22
+   ],
+   "inicio": 31.948,
+   "fim": 45.936
+  },
+  {
+   "bloco": 4,
+   "frases": [
+    23,
+    29
+   ],
+   "inicio": 46.086,
+   "fim": 59.716
+  },
+  {
+   "bloco": 5,
+   "frases": [
+    30,
+    36
+   ],
+   "inicio": 59.866,
+   "fim": 75.545
+  },
+  {
+   "bloco": 6,
+   "frases": [
+    37,
+    39
+   ],
+   "inicio": 75.695,
+   "fim": 80.724
+  },
+  {
+   "bloco": 7,
+   "frases": [
+    40,
+    42
+   ],
+   "inicio": 80.874,
+   "fim": 91.175
+  },
+  {
+   "bloco": 8,
+   "frases": [
+    43,
+    49
+   ],
+   "inicio": 91.325,
+   "fim": 104.964
+  }
+ ],
+ "frases": [
+  {
+   "frase": 1,
+   "inicio": 0.0,
+   "fim": 1.74,
+   "texto": "Por que os leões não comeram Daniel?"
+  },
+  {
+   "frase": 2,
+   "inicio": 2.16,
+   "fim": 3.8,
+   "texto": "Daniel dormiu bem no meio deles!"
+  },
+  {
+   "frase": 3,
+   "inicio": 3.8,
+   "fim": 5.72,
+   "texto": "E acordou sem nenhum arranhão."
+  },
+  {
+   "frase": 4,
+   "inicio": 6.2,
+   "fim": 8.02,
+   "texto": "Bento ouviu um barulho no quintal."
+  },
+  {
+   "frase": 5,
+   "inicio": 8.16,
+   "fim": 10.16,
+   "texto": "O coração dele bateu bem forte."
+  },
+  {
+   "frase": 6,
+   "inicio": 10.5,
+   "fim": 12.72,
+   "texto": "Então Bento chamou: Jesus, me ajuda?"
+  },
+  {
+   "frase": 7,
+   "inicio": 13.12,
+   "fim": 15.34,
+   "texto": "Jesus chegou pertinho, sorrindo pra ele."
+  },
+  {
+   "frase": 8,
+   "inicio": 15.72,
+   "fim": 16.98,
+   "texto": "E contou a história de Daniel."
+  },
+  {
+   "frase": 9,
+   "inicio": 17.32,
+   "fim": 19.18,
+   "texto": "Daniel era um homem que amava a Deus."
+  },
+  {
+   "frase": 10,
+   "inicio": 19.8,
+   "fim": 21.1,
+   "texto": "Ele trabalhava para o rei Dario."
+  },
+  {
+   "frase": 11,
+   "inicio": 21.48,
+   "fim": 23.04,
+   "texto": "E fazia tudo muito bem feito."
+  },
+  {
+   "frase": 12,
+   "inicio": 23.7,
+   "fim": 25.24,
+   "texto": "O rei gostava muito de Daniel."
+  },
+  {
+   "frase": 13,
+   "inicio": 25.68,
+   "fim": 27.74,
+   "texto": "Mas alguns homens ficaram com inveja."
+  },
+  {
+   "frase": 14,
+   "inicio": 28.16,
+   "fim": 29.96,
+   "texto": "Eles fizeram um plano bem malvado."
+  },
+  {
+   "frase": 15,
+   "inicio": 30.28,
+   "fim": 31.62,
+   "texto": "Pediram ao rei uma lei nova."
+  },
+  {
+   "frase": 16,
+   "inicio": 31.88,
+   "fim": 33.92,
+   "texto": "Por trinta dias, ninguém podia orar."
+  },
+  {
+   "frase": 17,
+   "inicio": 34.38,
+   "fim": 36.04,
+   "texto": "Só podia pedir coisas ao rei."
+  },
+  {
+   "frase": 18,
+   "inicio": 36.34,
+   "fim": 38.28,
+   "texto": "Quem desobedecesse ia para os leões!"
+  },
+  {
+   "frase": 19,
+   "inicio": 38.84,
+   "fim": 40.12,
+   "texto": "Daniel soube da lei nova."
+  },
+  {
+   "frase": 20,
+   "inicio": 40.62,
+   "fim": 41.78,
+   "texto": "Mas não parou de orar, não."
+  },
+  {
+   "frase": 21,
+   "inicio": 42.24,
+   "fim": 43.82,
+   "texto": "Ele orava três vezes por dia."
+  },
+  {
+   "frase": 22,
+   "inicio": 44.1,
+   "fim": 45.86,
+   "texto": "Na janela, olhando para Jerusalém."
+  },
+  {
+   "frase": 23,
+   "inicio": 46.12,
+   "fim": 48.02,
+   "texto": "Os homens maus viram Daniel orando."
+  },
+  {
+   "frase": 24,
+   "inicio": 48.42,
+   "fim": 49.92,
+   "texto": "E correram para contar ao rei."
+  },
+  {
+   "frase": 25,
+   "inicio": 50.2,
+   "fim": 51.5,
+   "texto": "O rei ficou muito, muito triste."
+  },
+  {
+   "frase": 26,
+   "inicio": 52.16,
+   "fim": 53.48,
+   "texto": "Ele gostava demais de Daniel."
+  },
+  {
+   "frase": 27,
+   "inicio": 53.94,
+   "fim": 55.34,
+   "texto": "Mas a lei não podia mudar."
+  },
+  {
+   "frase": 28,
+   "inicio": 55.8,
+   "fim": 57.28,
+   "texto": "Daniel foi levado para a cova."
+  },
+  {
+   "frase": 29,
+   "inicio": 57.52,
+   "fim": 59.54,
+   "texto": "Uma pedra enorme fechou a entrada."
+  },
+  {
+   "frase": 30,
+   "inicio": 59.9,
+   "fim": 61.88,
+   "texto": "Lá dentro, os leões estavam acordados."
+  },
+  {
+   "frase": 31,
+   "inicio": 62.44,
+   "fim": 64.22,
+   "texto": "Daniel ficou bem quietinho, orando."
+  },
+  {
+   "frase": 32,
+   "inicio": 64.58,
+   "fim": 66.26,
+   "texto": "Deus enviou um anjo para cuidar dele."
+  },
+  {
+   "frase": 33,
+   "inicio": 66.62,
+   "fim": 68.6,
+   "texto": "O anjo fechou a boca dos leões."
+  },
+  {
+   "frase": 34,
+   "inicio": 69.14,
+   "fim": 71.12,
+   "texto": "Os leões deitaram, bem mansinhos."
+  },
+  {
+   "frase": 35,
+   "inicio": 71.58,
+   "fim": 73.3,
+   "texto": "Daniel dormiu tranquilo a noite toda."
+  },
+  {
+   "frase": 36,
+   "inicio": 73.84,
+   "fim": 75.46,
+   "texto": "O rei não conseguiu dormir, não."
+  },
+  {
+   "frase": 37,
+   "inicio": 75.74,
+   "fim": 77.26,
+   "texto": "Bem cedinho, ele correu para a cova."
+  },
+  {
+   "frase": 38,
+   "inicio": 77.56,
+   "fim": 78.8,
+   "texto": "Daniel, você está bem aí?"
+  },
+  {
+   "frase": 39,
+   "inicio": 79.12,
+   "fim": 80.48,
+   "texto": "Daniel respondeu, bem feliz:"
+  },
+  {
+   "frase": 40,
+   "inicio": 80.86,
+   "fim": 84.06,
+   "texto": "O meu Deus enviou o seu anjo, que fechou a boca dos leões."
+  },
+  {
+   "frase": 41,
+   "inicio": 84.06,
+   "fim": 88.6,
+   "texto": "Eles não me fizeram mal algum, pois fui considerado inocente perante Deus."
+  },
+  {
+   "frase": 42,
+   "inicio": 89.0,
+   "fim": 91.16,
+   "texto": "Também contra ti não cometi mal algum, ó rei."
+  },
+  {
+   "frase": 43,
+   "inicio": 91.34,
+   "fim": 92.36,
+   "texto": "O rei ficou muito feliz!"
+  },
+  {
+   "frase": 44,
+   "inicio": 92.96,
+   "fim": 94.6,
+   "texto": "Daniel saiu sem nenhum arranhão."
+  },
+  {
+   "frase": 45,
+   "inicio": 94.98,
+   "fim": 96.36,
+   "texto": "Bento entendeu a história todinha."
+  },
+  {
+   "frase": 46,
+   "inicio": 96.84,
+   "fim": 98.52,
+   "texto": "O medo foi embora do coração dele."
+  },
+  {
+   "frase": 47,
+   "inicio": 98.94,
+   "fim": 100.82,
+   "texto": "Bento orou, agradecendo bem tranquilo."
+  },
+  {
+   "frase": 48,
+   "inicio": 101.28,
+   "fim": 102.72,
+   "texto": "Deus cuida de quem confia nele."
+  },
+  {
+   "frase": 49,
+   "inicio": 103.08,
+   "fim": 104.82,
+   "texto": "Com Jesus, não precisa ter medo."
+  }
+ ],
+ "words": [
+  {
+   "word": "Por",
+   "start": 0.0,
+   "end": 0.22
+  },
+  {
+   "word": "que",
+   "start": 0.22,
+   "end": 0.27
+  },
+  {
+   "word": "os",
+   "start": 0.22,
+   "end": 0.4
+  },
+  {
+   "word": "leões",
+   "start": 0.4,
+   "end": 0.72
+  },
+  {
+   "word": "não",
+   "start": 0.72,
+   "end": 0.92
+  },
+  {
+   "word": "comeram",
+   "start": 0.92,
+   "end": 1.38
+  },
+  {
+   "word": "Daniel?",
+   "start": 1.38,
+   "end": 1.74
+  },
+  {
+   "word": "Daniel",
+   "start": 2.16,
+   "end": 2.52
+  },
+  {
+   "word": "dormiu",
+   "start": 2.52,
+   "end": 2.96
+  },
+  {
+   "word": "bem",
+   "start": 2.96,
+   "end": 3.22
+  },
+  {
+   "word": "no",
+   "start": 3.22,
+   "end": 3.34
+  },
+  {
+   "word": "meio",
+   "start": 3.34,
+   "end": 3.42
+  },
+  {
+   "word": "deles!",
+   "start": 3.42,
+   "end": 3.8
+  },
+  {
+   "word": "E",
+   "start": 3.8,
+   "end": 4.34
+  },
+  {
+   "word": "acordou",
+   "start": 4.34,
+   "end": 4.78
+  },
+  {
+   "word": "sem",
+   "start": 4.78,
+   "end": 4.96
+  },
+  {
+   "word": "nenhum",
+   "start": 4.96,
+   "end": 5.2
+  },
+  {
+   "word": "arranhão.",
+   "start": 5.2,
+   "end": 5.72
+  },
+  {
+   "word": "Bento",
+   "start": 6.2,
+   "end": 6.48
+  },
+  {
+   "word": "ouviu",
+   "start": 6.48,
+   "end": 6.9
+  },
+  {
+   "word": "um",
+   "start": 6.9,
+   "end": 6.98
+  },
+  {
+   "word": "barulho",
+   "start": 6.98,
+   "end": 7.4
+  },
+  {
+   "word": "no",
+   "start": 7.4,
+   "end": 7.54
+  },
+  {
+   "word": "quintal.",
+   "start": 7.54,
+   "end": 8.02
+  },
+  {
+   "word": "O",
+   "start": 8.16,
+   "end": 8.2
+  },
+  {
+   "word": "coração",
+   "start": 8.2,
+   "end": 8.68
+  },
+  {
+   "word": "dele",
+   "start": 8.68,
+   "end": 8.98
+  },
+  {
+   "word": "bateu",
+   "start": 8.98,
+   "end": 9.5
+  },
+  {
+   "word": "bem",
+   "start": 9.5,
+   "end": 9.7
+  },
+  {
+   "word": "forte.",
+   "start": 9.7,
+   "end": 10.16
+  },
+  {
+   "word": "Então",
+   "start": 10.5,
+   "end": 10.74
+  },
+  {
+   "word": "Bento",
+   "start": 10.74,
+   "end": 11.0
+  },
+  {
+   "word": "chamou:",
+   "start": 11.0,
+   "end": 11.36
+  },
+  {
+   "word": "Jesus,",
+   "start": 11.36,
+   "end": 11.7
+  },
+  {
+   "word": "me",
+   "start": 12.3,
+   "end": 12.44
+  },
+  {
+   "word": "ajuda?",
+   "start": 12.44,
+   "end": 12.72
+  },
+  {
+   "word": "Jesus",
+   "start": 13.12,
+   "end": 13.4
+  },
+  {
+   "word": "chegou",
+   "start": 13.4,
+   "end": 13.66
+  },
+  {
+   "word": "pertinho,",
+   "start": 13.66,
+   "end": 14.3
+  },
+  {
+   "word": "sorrindo",
+   "start": 14.54,
+   "end": 14.88
+  },
+  {
+   "word": "pra",
+   "start": 14.88,
+   "end": 15.1
+  },
+  {
+   "word": "ele.",
+   "start": 15.1,
+   "end": 15.34
+  },
+  {
+   "word": "E",
+   "start": 15.72,
+   "end": 15.84
+  },
+  {
+   "word": "contou",
+   "start": 15.84,
+   "end": 16.12
+  },
+  {
+   "word": "a",
+   "start": 16.12,
+   "end": 16.2
+  },
+  {
+   "word": "história",
+   "start": 16.2,
+   "end": 16.44
+  },
+  {
+   "word": "de",
+   "start": 16.44,
+   "end": 16.62
+  },
+  {
+   "word": "Daniel.",
+   "start": 16.62,
+   "end": 16.98
+  },
+  {
+   "word": "Daniel",
+   "start": 17.32,
+   "end": 17.62
+  },
+  {
+   "word": "era",
+   "start": 17.62,
+   "end": 17.9
+  },
+  {
+   "word": "um",
+   "start": 17.9,
+   "end": 18.08
+  },
+  {
+   "word": "homem",
+   "start": 18.08,
+   "end": 18.28
+  },
+  {
+   "word": "que",
+   "start": 18.28,
+   "end": 18.46
+  },
+  {
+   "word": "amava",
+   "start": 18.46,
+   "end": 18.82
+  },
+  {
+   "word": "a",
+   "start": 18.82,
+   "end": 19.02
+  },
+  {
+   "word": "Deus.",
+   "start": 19.02,
+   "end": 19.18
+  },
+  {
+   "word": "Ele",
+   "start": 19.8,
+   "end": 19.94
+  },
+  {
+   "word": "trabalhava",
+   "start": 19.94,
+   "end": 20.42
+  },
+  {
+   "word": "para",
+   "start": 20.42,
+   "end": 20.58
+  },
+  {
+   "word": "o",
+   "start": 20.58,
+   "end": 20.63
+  },
+  {
+   "word": "rei",
+   "start": 20.58,
+   "end": 20.8
+  },
+  {
+   "word": "Dario.",
+   "start": 20.8,
+   "end": 21.1
+  },
+  {
+   "word": "E",
+   "start": 21.48,
+   "end": 21.6
+  },
+  {
+   "word": "fazia",
+   "start": 21.6,
+   "end": 22.04
+  },
+  {
+   "word": "tudo",
+   "start": 22.04,
+   "end": 22.22
+  },
+  {
+   "word": "muito",
+   "start": 22.22,
+   "end": 22.52
+  },
+  {
+   "word": "bem",
+   "start": 22.52,
+   "end": 22.74
+  },
+  {
+   "word": "feito.",
+   "start": 22.74,
+   "end": 23.04
+  },
+  {
+   "word": "O",
+   "start": 23.7,
+   "end": 23.84
+  },
+  {
+   "word": "rei",
+   "start": 23.84,
+   "end": 23.98
+  },
+  {
+   "word": "gostava",
+   "start": 23.98,
+   "end": 24.34
+  },
+  {
+   "word": "muito",
+   "start": 24.34,
+   "end": 24.6
+  },
+  {
+   "word": "de",
+   "start": 24.6,
+   "end": 24.8
+  },
+  {
+   "word": "Daniel.",
+   "start": 24.8,
+   "end": 25.24
+  },
+  {
+   "word": "Mas",
+   "start": 25.68,
+   "end": 25.84
+  },
+  {
+   "word": "alguns",
+   "start": 25.84,
+   "end": 26.14
+  },
+  {
+   "word": "homens",
+   "start": 26.14,
+   "end": 26.54
+  },
+  {
+   "word": "ficaram",
+   "start": 26.54,
+   "end": 27.06
+  },
+  {
+   "word": "com",
+   "start": 27.06,
+   "end": 27.2
+  },
+  {
+   "word": "inveja.",
+   "start": 27.2,
+   "end": 27.74
+  },
+  {
+   "word": "Eles",
+   "start": 28.16,
+   "end": 28.34
+  },
+  {
+   "word": "fizeram",
+   "start": 28.34,
+   "end": 28.8
+  },
+  {
+   "word": "um",
+   "start": 28.8,
+   "end": 28.9
+  },
+  {
+   "word": "plano",
+   "start": 28.9,
+   "end": 29.14
+  },
+  {
+   "word": "bem",
+   "start": 29.14,
+   "end": 29.38
+  },
+  {
+   "word": "malvado.",
+   "start": 29.38,
+   "end": 29.96
+  },
+  {
+   "word": "Pediram",
+   "start": 30.28,
+   "end": 30.72
+  },
+  {
+   "word": "ao",
+   "start": 30.72,
+   "end": 30.9
+  },
+  {
+   "word": "rei",
+   "start": 30.9,
+   "end": 31.02
+  },
+  {
+   "word": "uma",
+   "start": 31.02,
+   "end": 31.12
+  },
+  {
+   "word": "lei",
+   "start": 31.12,
+   "end": 31.3
+  },
+  {
+   "word": "nova.",
+   "start": 31.3,
+   "end": 31.62
+  },
+  {
+   "word": "Por",
+   "start": 31.88,
+   "end": 32.08
+  },
+  {
+   "word": "trinta",
+   "start": 32.08,
+   "end": 32.36
+  },
+  {
+   "word": "dias,",
+   "start": 32.36,
+   "end": 32.76
+  },
+  {
+   "word": "ninguém",
+   "start": 33.02,
+   "end": 33.24
+  },
+  {
+   "word": "podia",
+   "start": 33.24,
+   "end": 33.56
+  },
+  {
+   "word": "orar.",
+   "start": 33.56,
+   "end": 33.92
+  },
+  {
+   "word": "Só",
+   "start": 34.38,
+   "end": 34.54
+  },
+  {
+   "word": "podia",
+   "start": 34.54,
+   "end": 34.86
+  },
+  {
+   "word": "pedir",
+   "start": 34.86,
+   "end": 35.1
+  },
+  {
+   "word": "coisas",
+   "start": 35.1,
+   "end": 35.52
+  },
+  {
+   "word": "ao",
+   "start": 35.52,
+   "end": 35.72
+  },
+  {
+   "word": "rei.",
+   "start": 35.72,
+   "end": 36.04
+  },
+  {
+   "word": "Quem",
+   "start": 36.34,
+   "end": 36.48
+  },
+  {
+   "word": "desobedecesse",
+   "start": 36.48,
+   "end": 37.44
+  },
+  {
+   "word": "ia",
+   "start": 37.44,
+   "end": 37.58
+  },
+  {
+   "word": "para",
+   "start": 37.58,
+   "end": 37.72
+  },
+  {
+   "word": "os",
+   "start": 37.72,
+   "end": 37.86
+  },
+  {
+   "word": "leões!",
+   "start": 37.86,
+   "end": 38.28
+  },
+  {
+   "word": "Daniel",
+   "start": 38.84,
+   "end": 39.08
+  },
+  {
+   "word": "soube",
+   "start": 39.08,
+   "end": 39.5
+  },
+  {
+   "word": "da",
+   "start": 39.5,
+   "end": 39.64
+  },
+  {
+   "word": "lei",
+   "start": 39.64,
+   "end": 39.78
+  },
+  {
+   "word": "nova.",
+   "start": 39.78,
+   "end": 40.12
+  },
+  {
+   "word": "Mas",
+   "start": 40.62,
+   "end": 40.86
+  },
+  {
+   "word": "não",
+   "start": 40.86,
+   "end": 40.98
+  },
+  {
+   "word": "parou",
+   "start": 40.98,
+   "end": 41.22
+  },
+  {
+   "word": "de",
+   "start": 41.22,
+   "end": 41.32
+  },
+  {
+   "word": "orar,",
+   "start": 41.32,
+   "end": 41.54
+  },
+  {
+   "word": "não.",
+   "start": 41.66,
+   "end": 41.78
+  },
+  {
+   "word": "Ele",
+   "start": 42.24,
+   "end": 42.4
+  },
+  {
+   "word": "orava",
+   "start": 42.4,
+   "end": 42.68
+  },
+  {
+   "word": "três",
+   "start": 42.68,
+   "end": 42.96
+  },
+  {
+   "word": "vezes",
+   "start": 42.96,
+   "end": 43.28
+  },
+  {
+   "word": "por",
+   "start": 43.28,
+   "end": 43.56
+  },
+  {
+   "word": "dia.",
+   "start": 43.56,
+   "end": 43.82
+  },
+  {
+   "word": "Na",
+   "start": 44.1,
+   "end": 44.22
+  },
+  {
+   "word": "janela,",
+   "start": 44.22,
+   "end": 44.66
+  },
+  {
+   "word": "olhando",
+   "start": 44.66,
+   "end": 45.0
+  },
+  {
+   "word": "para",
+   "start": 45.0,
+   "end": 45.2
+  },
+  {
+   "word": "Jerusalém.",
+   "start": 45.2,
+   "end": 45.86
+  },
+  {
+   "word": "Os",
+   "start": 46.12,
+   "end": 46.26
+  },
+  {
+   "word": "homens",
+   "start": 46.26,
+   "end": 46.52
+  },
+  {
+   "word": "maus",
+   "start": 46.52,
+   "end": 47.08
+  },
+  {
+   "word": "viram",
+   "start": 47.08,
+   "end": 47.13
+  },
+  {
+   "word": "Daniel",
+   "start": 47.08,
+   "end": 47.5
+  },
+  {
+   "word": "orando.",
+   "start": 47.5,
+   "end": 48.02
+  },
+  {
+   "word": "E",
+   "start": 48.42,
+   "end": 48.58
+  },
+  {
+   "word": "correram",
+   "start": 48.58,
+   "end": 48.98
+  },
+  {
+   "word": "para",
+   "start": 48.98,
+   "end": 49.12
+  },
+  {
+   "word": "contar",
+   "start": 49.12,
+   "end": 49.4
+  },
+  {
+   "word": "ao",
+   "start": 49.4,
+   "end": 49.6
+  },
+  {
+   "word": "rei.",
+   "start": 49.6,
+   "end": 49.92
+  },
+  {
+   "word": "O",
+   "start": 50.2,
+   "end": 50.34
+  },
+  {
+   "word": "rei",
+   "start": 50.34,
+   "end": 50.5
+  },
+  {
+   "word": "ficou",
+   "start": 50.5,
+   "end": 50.7
+  },
+  {
+   "word": "muito,",
+   "start": 50.7,
+   "end": 51.0
+  },
+  {
+   "word": "muito",
+   "start": 51.04,
+   "end": 51.2
+  },
+  {
+   "word": "triste.",
+   "start": 51.2,
+   "end": 51.5
+  },
+  {
+   "word": "Ele",
+   "start": 52.16,
+   "end": 52.28
+  },
+  {
+   "word": "gostava",
+   "start": 52.28,
+   "end": 52.62
+  },
+  {
+   "word": "demais",
+   "start": 52.62,
+   "end": 53.0
+  },
+  {
+   "word": "de",
+   "start": 53.0,
+   "end": 53.14
+  },
+  {
+   "word": "Daniel.",
+   "start": 53.14,
+   "end": 53.48
+  },
+  {
+   "word": "Mas",
+   "start": 53.94,
+   "end": 54.2
+  },
+  {
+   "word": "a",
+   "start": 54.2,
+   "end": 54.38
+  },
+  {
+   "word": "lei",
+   "start": 54.38,
+   "end": 54.52
+  },
+  {
+   "word": "não",
+   "start": 54.52,
+   "end": 54.68
+  },
+  {
+   "word": "podia",
+   "start": 54.68,
+   "end": 55.02
+  },
+  {
+   "word": "mudar.",
+   "start": 55.02,
+   "end": 55.34
+  },
+  {
+   "word": "Daniel",
+   "start": 55.8,
+   "end": 56.08
+  },
+  {
+   "word": "foi",
+   "start": 56.08,
+   "end": 56.3
+  },
+  {
+   "word": "levado",
+   "start": 56.3,
+   "end": 56.66
+  },
+  {
+   "word": "para",
+   "start": 56.66,
+   "end": 56.86
+  },
+  {
+   "word": "a",
+   "start": 56.86,
+   "end": 56.91
+  },
+  {
+   "word": "cova.",
+   "start": 56.86,
+   "end": 57.28
+  },
+  {
+   "word": "Uma",
+   "start": 57.52,
+   "end": 57.78
+  },
+  {
+   "word": "pedra",
+   "start": 57.78,
+   "end": 58.18
+  },
+  {
+   "word": "enorme",
+   "start": 58.18,
+   "end": 58.58
+  },
+  {
+   "word": "fechou",
+   "start": 58.58,
+   "end": 59.04
+  },
+  {
+   "word": "a",
+   "start": 59.04,
+   "end": 59.16
+  },
+  {
+   "word": "entrada.",
+   "start": 59.16,
+   "end": 59.54
+  },
+  {
+   "word": "Lá",
+   "start": 59.9,
+   "end": 60.02
+  },
+  {
+   "word": "dentro,",
+   "start": 60.02,
+   "end": 60.38
+  },
+  {
+   "word": "os",
+   "start": 60.62,
+   "end": 60.66
+  },
+  {
+   "word": "leões",
+   "start": 60.66,
+   "end": 60.94
+  },
+  {
+   "word": "estavam",
+   "start": 60.94,
+   "end": 61.26
+  },
+  {
+   "word": "acordados.",
+   "start": 61.26,
+   "end": 61.88
+  },
+  {
+   "word": "Daniel",
+   "start": 62.44,
+   "end": 62.72
+  },
+  {
+   "word": "ficou",
+   "start": 62.72,
+   "end": 62.98
+  },
+  {
+   "word": "bem",
+   "start": 62.98,
+   "end": 63.28
+  },
+  {
+   "word": "quietinho,",
+   "start": 63.28,
+   "end": 63.78
+  },
+  {
+   "word": "orando.",
+   "start": 63.78,
+   "end": 64.22
+  },
+  {
+   "word": "Deus",
+   "start": 64.58,
+   "end": 64.72
+  },
+  {
+   "word": "enviou",
+   "start": 64.72,
+   "end": 65.08
+  },
+  {
+   "word": "um",
+   "start": 65.08,
+   "end": 65.24
+  },
+  {
+   "word": "anjo",
+   "start": 65.24,
+   "end": 65.42
+  },
+  {
+   "word": "para",
+   "start": 65.42,
+   "end": 65.6
+  },
+  {
+   "word": "cuidar",
+   "start": 65.6,
+   "end": 65.94
+  },
+  {
+   "word": "dele.",
+   "start": 65.94,
+   "end": 66.26
+  },
+  {
+   "word": "O",
+   "start": 66.62,
+   "end": 66.78
+  },
+  {
+   "word": "anjo",
+   "start": 66.78,
+   "end": 67.0
+  },
+  {
+   "word": "fechou",
+   "start": 67.0,
+   "end": 67.44
+  },
+  {
+   "word": "a",
+   "start": 67.44,
+   "end": 67.58
+  },
+  {
+   "word": "boca",
+   "start": 67.58,
+   "end": 67.88
+  },
+  {
+   "word": "dos",
+   "start": 67.88,
+   "end": 68.16
+  },
+  {
+   "word": "leões.",
+   "start": 68.16,
+   "end": 68.6
+  },
+  {
+   "word": "Os",
+   "start": 69.14,
+   "end": 69.28
+  },
+  {
+   "word": "leões",
+   "start": 69.28,
+   "end": 69.54
+  },
+  {
+   "word": "deitaram,",
+   "start": 69.54,
+   "end": 70.22
+  },
+  {
+   "word": "bem",
+   "start": 70.46,
+   "end": 70.62
+  },
+  {
+   "word": "mansinhos.",
+   "start": 70.62,
+   "end": 71.12
+  },
+  {
+   "word": "Daniel",
+   "start": 71.58,
+   "end": 71.78
+  },
+  {
+   "word": "dormiu",
+   "start": 71.78,
+   "end": 72.18
+  },
+  {
+   "word": "tranquilo",
+   "start": 72.18,
+   "end": 72.66
+  },
+  {
+   "word": "a",
+   "start": 72.66,
+   "end": 72.78
+  },
+  {
+   "word": "noite",
+   "start": 72.78,
+   "end": 73.0
+  },
+  {
+   "word": "toda.",
+   "start": 73.0,
+   "end": 73.3
+  },
+  {
+   "word": "O",
+   "start": 73.84,
+   "end": 73.94
+  },
+  {
+   "word": "rei",
+   "start": 73.94,
+   "end": 74.14
+  },
+  {
+   "word": "não",
+   "start": 74.14,
+   "end": 74.26
+  },
+  {
+   "word": "conseguiu",
+   "start": 74.26,
+   "end": 74.76
+  },
+  {
+   "word": "dormir,",
+   "start": 74.76,
+   "end": 75.06
+  },
+  {
+   "word": "não.",
+   "start": 75.32,
+   "end": 75.46
+  },
+  {
+   "word": "Bem",
+   "start": 75.74,
+   "end": 75.86
+  },
+  {
+   "word": "cedinho,",
+   "start": 75.86,
+   "end": 76.3
+  },
+  {
+   "word": "ele",
+   "start": 76.42,
+   "end": 76.48
+  },
+  {
+   "word": "correu",
+   "start": 76.48,
+   "end": 76.8
+  },
+  {
+   "word": "para",
+   "start": 76.8,
+   "end": 76.92
+  },
+  {
+   "word": "a",
+   "start": 76.92,
+   "end": 76.97
+  },
+  {
+   "word": "cova.",
+   "start": 76.92,
+   "end": 77.26
+  },
+  {
+   "word": "Daniel,",
+   "start": 77.56,
+   "end": 77.96
+  },
+  {
+   "word": "você",
+   "start": 78.06,
+   "end": 78.2
+  },
+  {
+   "word": "está",
+   "start": 78.2,
+   "end": 78.4
+  },
+  {
+   "word": "bem",
+   "start": 78.4,
+   "end": 78.62
+  },
+  {
+   "word": "aí?",
+   "start": 78.62,
+   "end": 78.8
+  },
+  {
+   "word": "Daniel",
+   "start": 79.12,
+   "end": 79.4
+  },
+  {
+   "word": "respondeu,",
+   "start": 79.4,
+   "end": 79.96
+  },
+  {
+   "word": "bem",
+   "start": 79.96,
+   "end": 80.18
+  },
+  {
+   "word": "feliz:",
+   "start": 80.18,
+   "end": 80.48
+  },
+  {
+   "word": "O",
+   "start": 80.86,
+   "end": 80.96
+  },
+  {
+   "word": "meu",
+   "start": 80.96,
+   "end": 81.08
+  },
+  {
+   "word": "Deus",
+   "start": 81.08,
+   "end": 81.28
+  },
+  {
+   "word": "enviou",
+   "start": 81.28,
+   "end": 81.72
+  },
+  {
+   "word": "o",
+   "start": 81.72,
+   "end": 81.84
+  },
+  {
+   "word": "seu",
+   "start": 81.84,
+   "end": 81.96
+  },
+  {
+   "word": "anjo,",
+   "start": 81.96,
+   "end": 82.38
+  },
+  {
+   "word": "que",
+   "start": 82.68,
+   "end": 82.84
+  },
+  {
+   "word": "fechou",
+   "start": 82.84,
+   "end": 83.16
+  },
+  {
+   "word": "a",
+   "start": 83.16,
+   "end": 83.26
+  },
+  {
+   "word": "boca",
+   "start": 83.26,
+   "end": 83.46
+  },
+  {
+   "word": "dos",
+   "start": 83.46,
+   "end": 83.68
+  },
+  {
+   "word": "leões.",
+   "start": 83.68,
+   "end": 84.06
+  },
+  {
+   "word": "Eles",
+   "start": 84.06,
+   "end": 84.7
+  },
+  {
+   "word": "não",
+   "start": 84.7,
+   "end": 84.9
+  },
+  {
+   "word": "me",
+   "start": 84.9,
+   "end": 85.02
+  },
+  {
+   "word": "fizeram",
+   "start": 85.02,
+   "end": 85.44
+  },
+  {
+   "word": "mal",
+   "start": 85.44,
+   "end": 85.62
+  },
+  {
+   "word": "algum,",
+   "start": 85.62,
+   "end": 85.98
+  },
+  {
+   "word": "pois",
+   "start": 86.24,
+   "end": 86.42
+  },
+  {
+   "word": "fui",
+   "start": 86.42,
+   "end": 86.7
+  },
+  {
+   "word": "considerado",
+   "start": 86.7,
+   "end": 87.38
+  },
+  {
+   "word": "inocente",
+   "start": 87.38,
+   "end": 87.94
+  },
+  {
+   "word": "perante",
+   "start": 87.94,
+   "end": 88.3
+  },
+  {
+   "word": "Deus.",
+   "start": 88.3,
+   "end": 88.6
+  },
+  {
+   "word": "Também",
+   "start": 89.0,
+   "end": 89.28
+  },
+  {
+   "word": "contra",
+   "start": 89.28,
+   "end": 89.54
+  },
+  {
+   "word": "ti",
+   "start": 89.54,
+   "end": 89.74
+  },
+  {
+   "word": "não",
+   "start": 89.74,
+   "end": 89.84
+  },
+  {
+   "word": "cometi",
+   "start": 89.84,
+   "end": 90.16
+  },
+  {
+   "word": "mal",
+   "start": 90.16,
+   "end": 90.34
+  },
+  {
+   "word": "algum,",
+   "start": 90.34,
+   "end": 90.72
+  },
+  {
+   "word": "ó",
+   "start": 90.86,
+   "end": 90.88
+  },
+  {
+   "word": "rei.",
+   "start": 90.88,
+   "end": 91.16
+  },
+  {
+   "word": "O",
+   "start": 91.34,
+   "end": 91.42
+  },
+  {
+   "word": "rei",
+   "start": 91.42,
+   "end": 91.66
+  },
+  {
+   "word": "ficou",
+   "start": 91.66,
+   "end": 91.82
+  },
+  {
+   "word": "muito",
+   "start": 91.82,
+   "end": 92.04
+  },
+  {
+   "word": "feliz!",
+   "start": 92.04,
+   "end": 92.36
+  },
+  {
+   "word": "Daniel",
+   "start": 92.96,
+   "end": 93.22
+  },
+  {
+   "word": "saiu",
+   "start": 93.22,
+   "end": 93.64
+  },
+  {
+   "word": "sem",
+   "start": 93.64,
+   "end": 93.84
+  },
+  {
+   "word": "nenhum",
+   "start": 93.84,
+   "end": 94.1
+  },
+  {
+   "word": "arranhão.",
+   "start": 94.1,
+   "end": 94.6
+  },
+  {
+   "word": "Bento",
+   "start": 94.98,
+   "end": 95.06
+  },
+  {
+   "word": "entendeu",
+   "start": 95.06,
+   "end": 95.4
+  },
+  {
+   "word": "a",
+   "start": 95.4,
+   "end": 95.58
+  },
+  {
+   "word": "história",
+   "start": 95.58,
+   "end": 95.88
+  },
+  {
+   "word": "todinha.",
+   "start": 95.88,
+   "end": 96.36
+  },
+  {
+   "word": "O",
+   "start": 96.84,
+   "end": 96.92
+  },
+  {
+   "word": "medo",
+   "start": 96.92,
+   "end": 97.14
+  },
+  {
+   "word": "foi",
+   "start": 97.14,
+   "end": 97.36
+  },
+  {
+   "word": "embora",
+   "start": 97.36,
+   "end": 97.66
+  },
+  {
+   "word": "do",
+   "start": 97.66,
+   "end": 97.84
+  },
+  {
+   "word": "coração",
+   "start": 97.84,
+   "end": 98.18
+  },
+  {
+   "word": "dele.",
+   "start": 98.18,
+   "end": 98.52
+  },
+  {
+   "word": "Bento",
+   "start": 98.94,
+   "end": 99.14
+  },
+  {
+   "word": "orou,",
+   "start": 99.14,
+   "end": 99.5
+  },
+  {
+   "word": "agradecendo",
+   "start": 99.58,
+   "end": 100.1
+  },
+  {
+   "word": "bem",
+   "start": 100.1,
+   "end": 100.28
+  },
+  {
+   "word": "tranquilo.",
+   "start": 100.32,
+   "end": 100.82
+  },
+  {
+   "word": "Deus",
+   "start": 101.28,
+   "end": 101.44
+  },
+  {
+   "word": "cuida",
+   "start": 101.44,
+   "end": 101.8
+  },
+  {
+   "word": "de",
+   "start": 101.8,
+   "end": 101.9
+  },
+  {
+   "word": "quem",
+   "start": 101.9,
+   "end": 102.02
+  },
+  {
+   "word": "confia",
+   "start": 102.02,
+   "end": 102.4
+  },
+  {
+   "word": "nele.",
+   "start": 102.4,
+   "end": 102.72
+  },
+  {
+   "word": "Com",
+   "start": 103.08,
+   "end": 103.2
+  },
+  {
+   "word": "Jesus,",
+   "start": 103.2,
+   "end": 103.5
+  },
+  {
+   "word": "não",
+   "start": 103.78,
+   "end": 103.88
+  },
+  {
+   "word": "precisa",
+   "start": 103.88,
+   "end": 104.28
+  },
+  {
+   "word": "ter",
+   "start": 104.28,
+   "end": 104.56
+  },
+  {
+   "word": "medo.",
+   "start": 104.56,
+   "end": 104.82
+  }
+ ],
+ "transcricao_whisper": "porque os leões não comeram Daniel, Daniel dormiu bem no nome deles e acordou sem nenhum arranhão. Bento ouviu um barulho no quintal, o coração dele bateu bem forte. Então Bento chamou Jesus, me ajuda, Jesus chegou pertinho, sorrindo pra ele, e contou a história de Daniel. Daniel era um homem que amava a Deus, ele trabalhava pro rei Darío, e fazia tudo muito bem feito. O rei gostava muito de Daniel, mas alguns homens ficaram com inveja, eles fizeram um plano bem malvado. Pediram ao rei uma lei nova, por trinta dias, ninguém podia orar. Só podia pedir coisas ao rei. Quem desobedecesse ia pra os leões. Daniel soube da lei nova. Mas não parou de orar, não. Ele orava três vezes por dia, na janela olhando pra Jerusalém. Os homens malviram Daniel orando, e correram pra contar ao rei. O rei ficou muito, muito triste. Ele gostava demais de Daniel, mas a lei não podia mudar. Daniel foi levado pra cova. Uma pedra enorme fechou a entrada. Lá dentro, os leões estavam acordados. Daniel ficou bem quietinho orando. Deus enviou um anjo pra cuidar dele. O anjo fechou a boca dos leões. Os leões deitaram, bem mansinhos. Daniel dormiu tranquilo a noite toda. O rei não conseguiu dormir, não. Bem cedinho, ele correu pra cova. Daniel, você está bem aí? Daniel respondeu bem feliz. O meu Deus enviou o seu anjo, que fechou a boca dos leões. Eles não me fizeram mal algum, pois fui considerado inocente perante Deus. Também contra ti não cometi mal algum, ó rei. O rei ficou muito feliz. Daniel saiu sem nenhuma arranhão. Bem entendeu a história todinha. O medo foi embora do coração dele. Bem torou, agradecendo bem, tranquilo. Deus cuida de quem confia nele. Com Jesus, não precisa ter medo."
+}
