@@ -150,7 +150,55 @@ function cenarioLeito() {
     b.mat(0x8a4f22, MADEIRA).cx(9, 1.6, -3, 2.6, 3.2, 2.6, 0.15).mat(0xf4ead2, PLASTICO).em(M.t(9, 3.2, -3), q => q.cil(0.35, 0.35, 1.6, 10)).mat(0xffb01c, PLASTICO, 0.1, 0.05, 3).bola(9, 5.3, -3, 0.26, 0.55, 0.26, 9);
   });
 }
+// ---------- 7. praça da fonte, no meio da vila do Bento ----------
+function cenarioPraca() {
+  return peca(b => {
+    const r = semente(61); chao(b, 0x3cb83e);
+    // calçamento redondo em anéis
+    for (const [raio, cor, y] of [[17, 0xf2d8a8, 0.02], [13, 0xe8a862, 0.04], [9, 0xf6e2b6, 0.06]]) b.mat(cor, PEDRA, 0.08).em(M.t(0, y - 0.04, -3), q => q.cil(raio, raio, 0.08, 40));
+    // fonte: duas bacias, coluna e água
+    const z = -10;
+    b.mat(0xfff0d0, PEDRA, 0.2).em(M.t(0, 0, z), q => q.cil(5.2, 5.6, 1.5, 28)).mat(0x2fa8ff, PLASTICO, 0.9, 0, 0.25).em(M.t(0, 1.5, z), q => q.cil(4.6, 4.6, 0.2, 28));
+    b.mat(0xfff0d0, PEDRA, 0.2).em(M.t(0, 1.5, z), q => q.cil(0.8, 0.6, 3.6, 14)).em(M.t(0, 5.0, z), q => q.cil(1.6, 2.6, 0.8, 22)).mat(0x2fa8ff, PLASTICO, 0.9, 0, 0.25).em(M.t(0, 5.8, z), q => q.cil(2.3, 2.3, 0.15, 22));
+    b.mat(0xfff0d0, PEDRA, 0.2).em(M.t(0, 5.8, z), q => q.cil(0.4, 0.3, 1.6, 10)).mat(0x9fe0ff, PLASTICO, 0.9, 0, 0.5).bola(0, 7.7, z, 0.6);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * 2 * PI, cs = Math.cos(a), sn = Math.sin(a); b.mat(0x9fe0ff, PLASTICO, 0.9, 0, 0.5).curva([cs * 0.3, 7.7, z + sn * 0.3], [cs * 2.0, 9.0, z + sn * 2.0], [cs * 2.3, 5.9, z + sn * 2.3], 10, () => [0.12, 0.12], 6).curva([cs * 2.4, 5.8, z + sn * 2.4], [cs * 3.6, 6.0, z + sn * 3.6], [cs * 3.9, 1.6, z + sn * 3.9], 10, () => [0.14, 0.14], 6); }
+    // lojas coloridas com toldo listrado
+    for (const [x, zz, w, h, p, t, c] of [[-19, -22, 9, 9, 0xff7a4a, 0x2b5cc4, 0x1f8f7a], [-7.5, -27, 8, 8, 0x8fd43a, 0xd8432a, 0xf25a9a], [8, -27, 9, 10, 0x39b7e8, 0x7a3fc0, 0xe23a3a], [19.5, -22, 8, 8.5, 0xffd23a, 0xd8432a, 0x2456b8]]) { casa(b, x, zz, w, h, p, t); for (let i = 0; i < 7; i++) b.mat(i % 2 ? 0xffffff : c, TECIDO, 0.1, 0.03).cx(x - w / 2 + 0.65 + i * (w - 1.3) / 6, 4.6, zz + 3.9, (w - 1.3) / 6, 0.3, 2.2, 0.05, 1); }
+    // bandeirinhas
+    for (const [y, zz] of [[15, -17], [12.5, -20]]) { b.mat(0xf4ead2, PLASTICO).curva([-24, y + 2, zz], [0, y - 2.6, zz], [24, y + 2, zz], 24, () => [0.06, 0.06], 5); for (let i = 1; i < 24; i++) { const k = i / 24, x = -24 + 48 * k, yy = y + 2 - 9.2 * k * (1 - k); b.mat([0xff5d8f, 0xffd21f, 0x39b7e8, 0x7ce04a, 0xb47cff][i % 5], TECIDO, 0.1, 0.1).em(M.t(x, yy, zz), q => q.chapa([[-0.6, 0], [0.6, 0], [0, -1.3]], 0.08, 0.02)); } }
+    // bancos, postes e canteiros
+    for (const s of [-1, 1]) { const x = s * 10.5; b.mat(0xb8702e, MADEIRA, 0.15).cx(x, 1.5, -6, 4.6, 0.35, 1.6, 0.1, 1).cx(x, 2.8, -6.8, 4.6, 1.2, 0.3, 0.1, 1).mat(0x2b3550, PLASTICO, 0.5).cx(x - 1.9, 0.75, -6, 0.3, 1.5, 1.4).cx(x + 1.9, 0.75, -6, 0.3, 1.5, 1.4);
+      b.em(M.t(s * 14.5, 0, -11), q => q.cil(0.2, 0.16, 8, 10)).mat(0xffe27a, PLASTICO, 0.4, 0, 1.1).bola(s * 14.5, 8.4, -11, 0.75);
+      arvore(b, s * 16, -13, 1.05, r, undefined, s > 0 ? 0xff5d8f : 0); moita(b, s * 13.5, -3, 1.1, r); flores(b, s * 7.6, -9, r, 7); flores(b, s * 9, 3, r, 6); }
+    nuvem(b, -14, 27, -50, 1.3); nuvem(b, 12, 31, -54, 1.5); nuvem(b, 26, 22, -50, 0.9);
+  });
+}
+// ---------- 8. colina da árvore grande, com a vila lá embaixo ----------
+function cenarioColina() {
+  return peca(b => {
+    const r = semente(67);
+    b.mat(0x3fb540, TERRA, 0.08).cx(0, -1, 17, 120, 2, 62, 0.05, 1);
+    for (let x = -30; x <= 30; x += 7.5) b.mat(0x3fb540, FOLHA, 0).bola(x, -2.6, -14, 6, 3, 4, 14);
+    // o vale e a vila vistos de cima
+    b.mat(0x2f9a44, FOLHA, 0).cx(0, -6, -62, 180, 2, 90, 0.05, 1);
+    for (let i = 0; i < 30; i++) { const x = -27 + (i % 10) * 6 + (r() - 0.5) * 3, z = -27 - Math.floor(i / 10) * 9 - r() * 3, base = -4.6 + Math.floor(i / 10) * 1.7, h = 3.4 + r() * 3, c = [0xffd23a, 0x39b7e8, 0xff7a4a, 0xf25a9a, 0xfff0d0, 0x8fd43a][r() * 6 | 0]; b.mat(c, REBOCO, 0.1, 0, 0.1).cx(x, base + h / 2, z, 3.4, h, 3, 0.1, 1).mat([0xd8432a, 0x2b5cc4, 0x7a3fc0][r() * 3 | 0], PLASTICO, 0.25).em(M.t(x, base + h, z), q => q.chapa([[-2.1, 0], [2.1, 0], [0, 2.2]], 3.4, 0.1)).mat(0xffe27a, PLASTICO, 0.3, 0, 1.4).cx(x, base + h * 0.6, z + 1.55, 0.9, 0.9, 0.1, 0.02); }
+    for (const [x, rx, ry, c] of [[-40, 34, 14, 0x4aa83c], [6, 40, 9, 0x5cbf46], [46, 30, 16, 0x3f9a38]]) b.mat(c, FOLHA, 0).bola(x, -5, -82, rx, ry, 8, 18);
+    // a árvore grande, com balanço
+    arvore(b, -8, -8, 1.65, r, undefined, 0xff8a14);
+    b.mat(0x8a4f22, MADEIRA, 0.1).cx(-4.4, 8.8, -6.5, 6.0, 0.6, 0.6, 0.2, 2).mat(0xf4ead2, TECIDO).cx(-4.2, 5.8, -6.5, 0.12, 6.0, 0.12, 0.02, 1).cx(-2.4, 5.8, -6.5, 0.12, 6.0, 0.12, 0.02, 1).mat(0xd8303a, MADEIRA, 0.2).cx(-3.3, 2.8, -6.5, 2.4, 0.35, 1.1, 0.1, 1);
+    // cerquinha na beira, toalha de piquenique e lanternas
+    for (let x = 6; x <= 20; x += 1.8) b.mat(0xb8702e, MADEIRA, 0.12).cx(x, 1.2, -9.5, 0.45, 2.4, 0.4, 0.08, 1);
+    b.mat(0x9a5a24, MADEIRA).cx(13, 1.9, -9.5, 14.4, 0.35, 0.25, 0.05, 1);
+    for (let i = 0; i < 16; i++) b.mat((i + (i >> 2)) % 2 ? 0xe23a3a : 0xfff2dd, TECIDO, 0.05).cx(8 + (i % 4) * 1.3, 0.08, -5.5 + (i >> 2) * 1.0, 1.3, 0.1, 1.0, 0.02, 1);
+    b.mat(0xc9781c, MADEIRA, 0.15).cx(9.6, 0.75, -4.6, 1.8, 1.2, 1.3, 0.2, 2).mat(0xff8a14, PLASTICO, 0.4).bola(9.2, 1.55, -4.6, 0.4).bola(10.0, 1.55, -4.4, 0.4);
+    for (const x of [8, 18]) b.mat(0x2b3550, PLASTICO, 0.5).em(M.t(x, 0, -9), q => q.cil(0.14, 0.12, 5.4, 8)).mat(0xffc14a, PLASTICO, 0.4, 0, 1.5).bola(x, 5.8, -9, 0.6, 0.75, 0.6);
+    for (const [x, z] of [[-7, -2], [7, -8], [-13, 2], [13, 1], [-6, 8], [6.5, 9], [-2, -10]]) flores(b, x, z, r, 7);
+    moita(b, 17, -6, 1.2, r); moita(b, -17, -3, 1.3, r);
+    nuvem(b, -22, 24, -60, 1.3); nuvem(b, 14, 29, -64, 1.6); nuvem(b, 30, 17, -58, 0.9);
+  });
+}
 function montarLugares() {
+  G.lugar.praca = cenarioPraca(); G.lugar.colina = cenarioColina();
   G.lugar.quintal = cenarioQuintal(); G.lugar.cova = cenarioCova(); G.lugar.boca = cenarioBocaDaCova(); G.lugar.palacio = cenarioPalacio();
   G.lugar.patio = cenarioPatio(); G.lugar.quarto = cenarioQuarto(); G.lugar.leito = cenarioLeito();
   // coisas que se mexem

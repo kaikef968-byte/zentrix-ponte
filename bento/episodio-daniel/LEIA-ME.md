@@ -7,6 +7,7 @@ Vídeo vertical 1080x1920, 30 quadros por segundo, 115 s, em `saida-real.mp4`. S
 - **Bento e Jesus:** bonecos 3D em blocos, no mesmo molde dos outros personagens (`elenco.js`), com as cores e os traços da ficha aprovada: Bento de cabelo espetado, colete azul-petróleo e bermuda; Jesus com bigode emendado na barba, túnica branca, faixa vermelha e auréola.
 - **Narração:** a voz nova aprovada (114 s).
 - **Cidade própria do Bento:** quintal e vila coloridos, mais cova, boca da cova, palácio, pátio da Babilônia, quarto de Daniel e quarto do rei.
+- **Lugares novos (regra de 2 a cada 3 vídeos):** a praça da fonte, onde Jesus conta a história e o Bento a entende, e a colina da árvore grande, para a oração e o final.
 - **Secundários:** Daniel, rei Dario, os três invejosos, guardas, servo, anjo, leões mansos e o gatinho que explica o barulho no quintal.
 - **Cortes:** 95 tomadas, seguindo a narração.
 - **Legenda:** palavra por palavra. Os tempos vêm de `alinhar.js`, que encaixa o roteiro nas pausas da voz.
