@@ -13,7 +13,7 @@ Base: análise em número dos 4 vídeos virais do Gneef (36,9 mi, 21,3 mi, 8,46 
 - Duração: 2:00–2:35.
 - Fala: 250–280 palavras/minuto (4,2–4,7 palavras/segundo), frases curtas de 9–12 palavras, pausa mínima.
 - Cor: saturação 0,50–0,55, troca de cor dominante frequente pela mudança de cena/lugar.
-- Som: cama contínua por baixo a ~−30 dB nos intervalos, silêncio abaixo de 1%. Efeitos nos pontos certos: 2 na abertura (0–3s), pop em ação importante, ding 4–6/min no marcador, tensão no perigo, impacto na virada, som de loop no final. **Sem whoosh** (correção de Kaique em 25/12/2026 ao ouvir os Sortek eps.4–6: o "chiu" de vento repetido em toda troca de cena cansa o ouvido; os outros efeitos ele gostou e ficam). Contagem de efeitos da referência ficou NÃO CONFERIDO; o alvo é recomendação aprovada, não medição copiada.
+- Som: cama contínua por baixo a ~−30 dB nos intervalos, silêncio abaixo de 1%. Efeitos SINCRONIZADOS com o que acontece na tela (correção de Kaique em 25/12/2026: nada de "plim plim plim" toda hora sem motivo; o começo está bom e fica): cada efeito nasce de um evento visível — marcador muda = ding, ação importante = pop, perigo = tensão, virada = impacto, loop no final; 2 na abertura (0–3s). Sem efeito por relógio/contagem fixa: se nada aconteceu na tela, nenhum efeito toca. **Sem whoosh** (correção de Kaique em 25/12/2026 ao ouvir os Sortek eps.4–6: o "chiu" de vento repetido em toda troca de cena cansa o ouvido; os outros efeitos ele gostou e ficam). Contagem de efeitos da referência ficou NÃO CONFERIDO; o alvo é recomendação aprovada, não medição copiada.
 - FPS 60 só se o PC de Kaique aguentar sem atrasar a fila de render; senão 30fps com o ritmo acima.
 
 ## Por cargo
