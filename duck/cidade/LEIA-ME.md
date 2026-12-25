@@ -20,6 +20,10 @@ O Duck não muda. O elenco principal (Bia, mãe, Rafa, diretora, prefeito, fisca
 
 Climas para qualquer lugar: `dia`, `tarde`, `noite` e `dentro`.
 
+## Lugares novos a cada 3 vídeos (LUGARES-NOVOS-A-CADA-3.md)
+
+Os episódios 13, 14 e 15 entram com 2 lugares novos, o lote seguinte com mais 2, e assim por diante. Eles são criados aqui na cidade, com a mesma identidade, e usados nas cenas do roteiro. Não contam como novos os da lista acima nem `torre`, `porta`, `porao` e `fardas`, que já apareceram nos episódios 10 a 12.
+
 ## Começar um episódio
 
 ```powershell
