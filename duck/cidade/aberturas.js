@@ -8,12 +8,15 @@
    Depois de aprovar um episódio, some a linha dele em USADAS (novo-episodio.ps1 copia esta lista). */
 
 const USADAS = [ // [episódio, lugar da abertura, câmera, pose, lugar principal]
-  ['07', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'], ['08', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'], ['09', 'rua-antiga', 'frente', 'aceno', 'rua-antiga']
+  ['07', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'], ['08', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'], ['09', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'],
+  ['10', 'avenida', 'lance', 'livre', 'torre'],
+  ['11', 'porta', 'porta', 'segredo', 'porta'],
+  ['12', 'prefeitura', 'frente', 'empurra', 'prefeitura']
 ];
 
 // câmeras: (k de 0 a 1, t em segundos, alvo). Cada uma tem um jeito de chegar no Duck.
 const CAMERAS = {
-  chao: (k, t, a) => orb(k, V.add(a, [0, 1.6, 0]), V.add(a, [0, 0.6, 0]), 19, 14.5, -0.24, -0.06, -5.6, -4.6, 52),             // rente ao asfalto, olhando para cima
+  chao: (k, t, a) => orb(k, V.add(a, [0, 1.6, 0]), V.add(a, [0, 0.6, 0]), 30, 25, -0.2, -0.05, -5.6, -4.4, 52),             // rente ao asfalto, olhando para cima
   queda: (k, t, a) => orb(Math.min(1, k * 1.5), V.add(a, [0, 7, -8]), a, 44, 23, 0.1, 0, 26, 1.8, 44),                            // despenca do alto até ele
   olho: (k, t, a) => { const s = suave(0.12, 0.8, k); return { olho: V.mix([0, 50, -34], V.add(a, [1.6, 1.8, -20]), s), alvo: a, fov: mix(34, 43, s) * GR, foco: mix(56, 20, s) }; }, // o olho da Prefeitura desce até ele (o Duck fica virado para ela; só na avenida)
   corrida: (k, t, a) => treme(orb(k, V.add(a, [0, 0.4, 0]), null, 21, 19, 0.2, -0.16, 0.2, 1.2, 46, 0.03 * Math.sin(t * 5)), t, 0.09),  // de ré na frente dele, tremendo
@@ -21,6 +24,7 @@ const CAMERAS = {
   espia: (k, t, a) => orb(k, V.add(a, [3.2, 0.4, 0]), V.add(a, [0.6, 0.4, 0]), 22, 21, -0.3, -0.05, 0.6, 1.0, 43, -0.06 * (1 - k)), // entra de lado, torta, como quem espia
   cara: (k, t, a) => orb(k, V.add(a, [0, 2.6, 1]), V.add(a, [0, 0.4, 0]), 8.5, 23, 0.06, -0.1, 0.4, 2.4, 42),                     // começa colada no rosto e abre
   teto: (k, t, a) => orb(k, V.add(a, [0, -1, 0]), a, 27, 23, 0.1, -0.04, 17, 6, 42),                                               // câmera de vigilância, no canto de cima
+  porta: (k, t, a) => orb(k, a, null, 36, 32, -0.13, -0.02, 4.6, 3.4, 44),                                                           // um pouco de lado: porta, interfone e quem dorme atrás
   frente: (k, t, a) => orb(k, a, null, 26, 22, 0.06, -0.06, 2.2, 1.6, 44),
   lance: (k, t, a) => orb(k, a, null, 37, 32, -0.14, 0.04, 7, 5, 44)                                                                // de longe e um pouco de cima: a cena inteira da cobrança
 };
@@ -52,7 +56,7 @@ function conferirAbertura(C) {
   if (EP.livre) return; // só a demonstração da cidade usa isto
   if (EP.carimbo) throw new Error('Sem carimbo nem placa de nome na abertura: tire EP.carimbo.');
   if (!EP.marcador || !EP.marcador.valores.length) throw new Error('Falta o marcador no cenário (EP.marcador).');
-  const antes = USADAS.filter(u => u[0] !== EP.numero), ultimo = antes.length ? antes[antes.length - 1] : null;
+  const antes = USADAS.filter(u => u[0] < EP.numero), ultimo = antes.length ? antes[antes.length - 1] : null;
   if (!LUGARES[EP.lugar] && EP.lugar !== 'avenida') throw new Error('Diga o lugar principal do episódio (EP.lugar).');
   if (ultimo && EP.lugar === ultimo[4]) throw new Error(`O lugar principal "${EP.lugar}" é o mesmo do episódio ${ultimo[0]}.`);
   const minhas = C.filter(c => c.ini < 2.95).map(c => { if (!c.faz.abertura) throw new Error(`A tomada ${c.cena} está nos 3 primeiros segundos e não é uma abertura.`); return c.faz.abertura; });

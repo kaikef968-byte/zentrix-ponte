@@ -8,41 +8,38 @@ async function lerNarracao() {
 }
 function misturar(b) { const o = new Float32Array(b.length); for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < o.length; i++) o[i] += d[i] / b.numberOfChannels; } return o; }
 
-// ---------- pausas da voz ----------
-function pausas(x, minimo = 0.09) {
+// ---------- hora de cada palavra ----------
+/* A narração quase não tem pausa, mas entre trechos a voz sempre afunda por alguns centésimos. O texto é cortado
+   na pontuação e cada trecho é encaixado entre dois desses vales, comparando a duração dele com o número de sílabas. */
+function alinhar(palavras, x) {
   const H = TAXA / 100, n = Math.floor(x.length / H), db = new Float32Array(n);
   for (let i = 0; i < n; i++) { let s = 0; for (let k = i * H; k < (i + 1) * H; k++) s += x[k] * x[k]; db[i] = 10 * Math.log10(s / H + 1e-10); }
-  const ord = [...db].sort((a, b) => a - b), voz = ord[Math.floor(n * 0.8)], fundo = ord[Math.floor(n * 0.03)], corte = Math.max(voz - 32, fundo + 6 > voz - 20 ? voz - 26 : fundo + 6), P = [];
-  let a = -1; for (let i = 0; i <= n; i++) { const quieto = i < n && db[i] < corte; if (quieto && a < 0) a = i; if (!quieto && a >= 0) { if ((i - a) / 100 >= minimo || a === 0 || i === n) P.push([a / 100, i / 100]); a = -1; } }
-  return { P, voz, fundo, corte, dur: x.length / TAXA };
-}
-// ---------- encaixe das palavras entre as pausas ----------
-function alinhar(palavras, info) {
-  const N = palavras.length, peso = palavras.map(p => { const s = p.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); return Math.max(1, (s.match(/[aeiou]+/g) || []).length) + 0.16 * s.length + 0.15; }), ac = [0]; peso.forEach(p => ac.push(ac[ac.length - 1] + p));
-  const P = info.P.filter(p => p[0] > 0.02 && p[1] < info.dur - 0.02), ini = info.P.length && info.P[0][0] <= 0.02 ? info.P[0][1] : 0, ultima = info.P[info.P.length - 1], fim = ultima && ultima[1] >= info.dur - 0.02 ? ultima[0] : info.dur;
-  // estalos curtos (um 's' solto, por exemplo) nao sao um trecho de fala: junta com o vizinho mais perto
-  for (let k = 0; k <= P.length && P.length; k++) { const x = k ? P[k - 1][1] : ini, y = k < P.length ? P[k][0] : fim; if (y - x < 0.16) { const e = k ? P[k - 1][1] - P[k - 1][0] : 9, d = k < P.length ? P[k][1] - P[k][0] : 9; P.splice(e < d ? k - 1 : k, 1); k = -1; } }
-  const fala = []; let a = ini; for (const p of P) { fala.push([a, p[0]]); a = p[1]; } fala.push([a, fim]);
-  const S = fala.length, ritmo = fala.reduce((s, f) => s + f[1] - f[0], 0) / ac[N], forca = i => /[.?!]"?$/.test(palavras[i]) ? 2 : /[,:;]$/.test(palavras[i]) ? 1 : 0;
-  const custo = Array.from({ length: S + 1 }, () => new Float64Array(N + 1).fill(1e9)), de = Array.from({ length: S + 1 }, () => new Int32Array(N + 1)); custo[0][0] = 0;
-  for (let k = 1; k <= S; k++) {
-    const d = fala[k - 1][1] - fala[k - 1][0], pa = k < S ? P[k - 1][1] - P[k - 1][0] : 9;
-    for (let i = 0; i < N; i++) {
-      if (custo[k - 1][i] > 1e8) continue; let dentro = 0;
-      for (let j = i; j <= Math.min(N, i + 45); j++) { // j = i: pausa curta dentro de uma palavra
-        if (j > i + 1) dentro += [0, 0.7, 4][forca(j - 2)];
-        const prev = (ac[j] - ac[i]) * ritmo, e = (d - prev) / (0.12 + 0.16 * Math.sqrt(Math.max(d, prev))); let c = custo[k - 1][i] + e * e + dentro;
-        if (j === i) c += 3; if (k < S && j > i) { const f = forca(j - 1); c += f === 2 ? Math.max(0, 0.3 - pa) * 8 : f === 1 ? 0.2 : 0.5 + pa * 9; }
-        if (c < custo[k][j]) { custo[k][j] = c; de[k][j] = i; }
+  const corte = [...db].sort((a, b) => a - b)[Math.floor(n * 0.8)] - 18, quieto = i => db[i] < corte;
+  let ini = 0, fim = n; while (ini < n && quieto(ini)) ini++; while (fim > ini && quieto(fim - 1)) fim--;
+  const V = [{ a: ini, b: ini }]; for (let i = ini, a = -1; i < fim; i++) { if (quieto(i)) { if (a < 0) a = i; } else if (a >= 0) { if (i - a >= 3) V.push({ a, b: i }); a = -1; } } V.push({ a: fim, b: fim });
+  const peso = palavras.map(p => { const s = p.toLowerCase().normalize('NFD').replace(/[^a-z]/g, ''); return Math.max(1, (s.match(/[aeiou]+/g) || []).length) + 0.16 * s.length + 0.15; });
+  const T = []; for (let i = 0, a = 0; i < palavras.length; i++) if (/[.?!,:;]"?$/.test(palavras[i]) || i === palavras.length - 1) { T.push({ a, b: i + 1, forte: /[.?!]"?$/.test(palavras[i]), p: peso.slice(a, i + 1).reduce((s, v) => s + v, 0) }); a = i + 1; }
+  const ritmo = (fim - ini) / 100 / peso.reduce((s, v) => s + v, 0), C = T.map(() => new Float64Array(V.length).fill(1e12)), de = T.map(() => new Int32Array(V.length).fill(-1));
+  for (let k = 0; k < T.length; k++) {
+    const esp = T[k].p * ritmo, ultimo = k === T.length - 1;
+    for (let c = 1; c < V.length; c++) {
+      if (ultimo !== (c === V.length - 1)) continue;
+      const pausa = (V[c].b - V[c].a) / 100, preco = ultimo ? 0 : T[k].forte ? Math.max(0, 0.12 - pausa) * 16 : Math.max(0, 0.07 - pausa) * 6;
+      for (let o = k ? c - 1 : 0; o >= 0; o--) {
+        const dur = (V[c].a - V[o].b) / 100; if (dur > 2.2 * esp + 1) break; if (dur < 0.4 * esp - 0.3 || (k && C[k - 1][o] >= 1e12)) continue;
+        const e = (dur - esp) / (0.16 + 0.1 * esp), v = (k ? C[k - 1][o] : 0) + e * e + preco; if (v < C[k][c]) { C[k][c] = v; de[k][c] = o; }
       }
     }
   }
-  const corte = [N]; for (let k = S, j = N; k > 0; k--) { j = de[k][j]; corte.unshift(j); }
-  const t = []; let erros = [];
-  for (let k = 0; k < S; k++) { const i = corte[k], j = corte[k + 1], d = fala[k][1] - fala[k][0], tot = ac[j] - ac[i]; for (let q = i; q < j; q++) t[q] = fala[k][0] + d * (ac[q] - ac[i]) / tot; if (j > i) erros.push([+(d / (tot * ritmo)).toFixed(2), +fala[k][0].toFixed(2), palavras.slice(i, j).join(' ')]); }
-  return { t, erros, custo: custo[S][N], ritmo, S };
+  const fimDe = []; for (let k = T.length - 1, c = V.length - 1; k >= 0; k--) { if (de[k][c] < 0) throw new Error('Não consegui encaixar o trecho ' + (k + 1) + ' na voz.'); fimDe[k] = c; c = de[k][c]; }
+  const t = [], trechos = [];
+  T.forEach((tr, k) => {
+    const a = V[k ? fimDe[k - 1] : 0].b, b = V[fimDe[k]].a, voz = []; for (let i = a; i < b; i++) if (!quieto(i)) voz.push(i);
+    let ac = 0; for (let q = tr.a; q < tr.b; q++) { t[q] = (voz[Math.min(voz.length - 1, Math.round(ac / tr.p * voz.length))] ?? a) / 100; ac += peso[q]; }
+    trechos.push([+((b - a) / 100 / (tr.p * ritmo)).toFixed(2), +(a / 100).toFixed(2), (V[fimDe[k]].b - V[fimDe[k]].a) / 100, palavras.slice(tr.a, tr.b).join(' ')]);
+  });
+  return { t, trechos, dur: x.length / TAXA };
 }
-
 // ---------- AAC ----------
 async function codificarSom(x, segundos) {
   const total = Math.min(x.length, Math.round(segundos * TAXA)), Q = []; let desc = null, erro = null;

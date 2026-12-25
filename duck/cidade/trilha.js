@@ -2,19 +2,18 @@
 /* Trilha do episódio, feita só com código (nada copiado de referência): cama contínua por baixo da voz e os efeitos.
    - cama: ronco grave da cidade, chiado de rua e uma batida abafada, a uns -30 dB: nunca há silêncio;
    - abertura: impacto no quadro 1 e um estalo na primeira troca de plano;
-   - troca grande de cena: whoosh ou pop (no máximo um a cada 5,5 s);
+   - SEM WHOOSH (correção do Kaique, 25/12/2026); pop só em ação importante;
    - ding quando o marcador muda; tensao e impacto onde EP.efeitos pedir; som de volta ao começo no fim. */
 
 const NIVEL_CAMA = -30; // dB
 
 function efeito(nome) {
-  const dur = { impacto: 0.7, whoosh: 0.45, pop: 0.14, ding: 0.9, tensao: 1.6, loop: 1.1 }[nome];
+  const dur = { impacto: 0.7, pop: 0.14, ding: 0.9, tensao: 1.6, loop: 1.1 }[nome];
   if (!dur) throw new Error('Efeito desconhecido: ' + nome);
-  const n = Math.round(dur * TAXA), x = new Float32Array(n), r = semente(nome.length * 131 + 7); let f = 0, a = 0, b = 0;
+  const n = Math.round(dur * TAXA), x = new Float32Array(n), r = semente(nome.length * 131 + 7); let f = 0, a = 0;
   for (let i = 0; i < n; i++) {
     const t = i / TAXA, u = i / n, ruido = r() * 2 - 1; let v = 0;
     if (nome === 'impacto') { f += 2 * PI * (38 + 110 * Math.exp(-t * 16)) / TAXA; a += 0.08 * (ruido - a); v = Math.sin(f) * Math.exp(-t * 6) + 0.7 * a * Math.exp(-t * 14); }
-    else if (nome === 'whoosh') { const k = 0.02 + 0.3 * Math.sin(PI * u) ** 2; a += k * (ruido - a); b += k * (a - b); v = (a - 0.6 * b) * 1.6 * Math.sin(PI * u) ** 2; }
     else if (nome === 'pop') { f += 2 * PI * (260 + 620 * u) / TAXA; v = 0.8 * Math.sin(f) * Math.sin(PI * u); }
     else if (nome === 'ding') { v = (0.6 * Math.sin(2 * PI * 1318.5 * t) + 0.3 * Math.sin(2 * PI * 1975.5 * t) + 0.12 * Math.sin(2 * PI * 2637 * t)) * Math.exp(-t * 5) * Math.min(1, t * 300); }
     else if (nome === 'tensao') { const s = Math.sin(2 * PI * 92.5 * t) + Math.sin(2 * PI * 98 * t) + 0.5 * Math.sin(2 * PI * (185 + 40 * u) * t); v = s * 0.36 * (0.7 + 0.3 * Math.sin(2 * PI * (6 + 8 * u) * t)) * Math.min(1, u * 3) * Math.min(1, (1 - u) * 8); }
@@ -23,7 +22,7 @@ function efeito(nome) {
   }
   return x;
 }
-const GANHO = { impacto: 0.42, whoosh: 0.3, pop: 0.2, ding: 0.22, tensao: 0.2, loop: 0.3 };
+const GANHO = { impacto: 0.42, pop: 0.2, ding: 0.22, tensao: 0.2, loop: 0.3 };
 
 function cama(n) {
   const x = new Float32Array(n), r = semente(2512); let a = 0, b = 0, c = 0, q = 0;
@@ -42,10 +41,10 @@ function cama(n) {
 function marcacoes(cenas) {
   const L = [[0.02, 'impacto']], primeiro = cenas.length ? cortesDe(cenas[0]) : 1;
   L.push([primeiro > 1 ? cenas[0].dur / primeiro : 1.5, 'pop']);
-  let ultimo = 0, vez = 0;
-  for (const c of cenas.slice(1)) if (c.ini >= 3 && c.ini - ultimo >= 5.5 && c.ini < EP.duracao - 1.5) { L.push([Math.max(0, c.ini - 0.18), vez++ % 2 ? 'pop' : 'whoosh']); ultimo = c.ini; }
   for (const [t] of (EP.marcador ? EP.marcador.valores : []).slice(1)) L.push([t, 'ding']);
-  L.push(...(EP.efeitos || []), [EP.duracao - 1.1, 'loop']);
+  // EP.efeitos: [segundo ou 'começo da frase', nome] — pop em ação importante, tensão no perigo, impacto na virada
+  for (const [q, nome] of EP.efeitos || []) L.push([typeof q === 'number' ? q : segundoDe(q), nome]);
+  L.push([EP.duracao - 1.1, 'loop']);
   return L.sort((a, b) => a[0] - b[0]);
 }
 // voz (ou nada) + cama + efeitos

@@ -18,16 +18,13 @@ function letreiros(t) {
   }
   legenda(g, t);
 }
-// legenda pequena no terço inferior: um bloco curto de palavras, com a que está sendo dita destacada
-const BLOCOS = []; { let b = []; EP.palavras.forEach((p, i) => { b.push(i); const prox = EP.palavras[i + 1]; if (!prox || b.length === 4 || /[.?!,:;]"?$/.test(p[1]) || prox[0] - p[0] > 1.2) { BLOCOS.push(b); b = []; } }); }
+// legenda pequena no terço inferior, palavra por palavra, na hora em que cada uma é falada
 function legenda(g, t) {
-  const L = EP.palavras; if (!L.length || t >= DURACAO - 0.02) return;
+  const L = EP.palavras; if (!L.length || t >= DURACAO - 0.02 || t + 1e-6 < L[0][0]) return;
   let a = 0; while (a + 1 < L.length && L[a + 1][0] <= t + 1e-6) a++;
-  const bloco = BLOCOS.find(b => b.includes(a)); let tam = 60; const fonte = () => { g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`; }; fonte();
-  const P = bloco.map(i => L[i][1].toUpperCase()), largura = () => g.measureText(P.join(' ')).width; if (largura() > 940) { tam *= 940 / largura(); fonte(); }
-  let x = 540 - largura() / 2; g.textAlign = 'left'; g.lineWidth = tam * 0.24; g.strokeStyle = '#120c1c';
-  bloco.forEach((i, n) => { g.strokeText(P[n], x, 1480); g.fillStyle = i === a ? '#ff5a48' : '#ffffff'; g.fillText(P[n], x, 1480); x += g.measureText(P[n] + ' ').width; });
-  g.textAlign = 'center';
+  const pal = L[a][1].toUpperCase(), k = 1 + 0.14 * (1 - suave(0, 0.09, t - L[a][0])); let tam = 92; g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`;
+  const w = g.measureText(pal).width; if (w > 900) { tam *= 900 / w; g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`; }
+  g.save(); g.translate(540, 1480); g.scale(k, k); g.lineWidth = tam * 0.23; g.strokeStyle = '#120c1c'; g.strokeText(pal, 0, 0); g.fillStyle = EP.destaque.test(pal) ? '#ff5a48' : '#ffffff'; g.fillText(pal, 0, 0); g.restore();
 }
 // marcador no cenário: a placa 12 mostra o valor do momento
 let valorAtual = null;
@@ -93,8 +90,8 @@ async function exportar(cv, aviso, total = QUADROS, gpu = false, som = null) {
     conferirRitmo(C);
     iniciarMotor(cena3d); montarCidade(); montarDuck(); montarElenco(); montarLugares(); montarObjetos();
     if (arg.has('analise')) {
-      const b = await lerNarracao(), i = pausas(misturar(b)), r = alinhar(EP.palavras.map(p => p[1]), i);
-      await manda('/log', JSON.stringify({ dur: i.dur, voz: i.voz, fundo: i.fundo, corte: i.corte, pausas: i.P.map(p => [p[0], +(p[1] - p[0]).toFixed(2)]), trechos: r.erros, custo: r.custo, t: r.t.map(v => +v.toFixed(3)) })); return void await manda('/fim', 'ok');
+      const r = alinhar(EP.palavras.map(p => p[1]), misturar(await lerNarracao()));
+      await manda('/log', JSON.stringify({ dur: r.dur, trechos: r.trechos, t: r.t.map(v => +v.toFixed(2)) })); return void await manda('/fim', 'ok');
     }
     if (arg.has('quadros')) {
       if (arg.get('quadros') === 'cenas') { const ponto = parseFloat(arg.get('ponto')) || 0.6; await manda('/log', C.map(c => [c.cena, c.ini, c.dur.toFixed(1), c.frase].join('|')).join('\n')); arg.set('quadros', C.map(c => (c.ini + c.dur * ponto).toFixed(2)).join(',')); }

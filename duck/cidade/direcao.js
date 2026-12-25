@@ -38,3 +38,31 @@ const poeira = (f, x, y, z, n = 12, q = 4) => f <= 0 || f >= 1 ? [] : [...Array(
 const estalos = (t, x, y, z, s = 1) => [...Array(8)].map((_, i) => { const f = (t * 2.86) % 1; return solto('raio', M.t(x, y, z), M.rz(i / 8 * 2 * PI + 0.2), M.t(0, (0.8 + f * 1.5) * s, 0), M.s(s * 0.75 * (1 - f) + 0.001)); });
 const coracao = (t, x, y, z, s = 1) => solto('coracao', M.t(x, y, z), M.s(s * (1 + 0.24 * Math.pow(Math.abs(Math.sin(t * 6.5)), 6))));
 const naMao = (L, n, s = 1, ...ms) => por(n, MAO(L), ...ms, M.s(s)), maoDuck = (L, d = 1) => M.de(L[d > 0 ? 3 : 2].m, M.t(0, -3.3, 0));
+
+// ---------- atalhos para escrever uma tomada por frase ----------
+// cena('começo da frase', 'lugar', ['medio', x, z], () => [atores], { clima, m }) ; TT é o tempo da tomada e KK vai de 0 a 1
+let TT = 0, KK = 0, CENA_N = 0;
+const Du = (x, z, o = {}) => duck(TT, { x, z, ...o }), Pe = (tipo, x, z, ato = 'parado', boca = 'triste', giro = 0, y = 0, extra = {}) => gente(tipo, x, y, z, giro, ato, TT, { boca, ...extra });
+const Ob = (n, x, y, z, ry = 0, s = 1) => por(n, M.t(x, y, z), M.ry(ry), M.s(s)), Fio = (x, y, z, len = 40, g = 0) => por('fio', M.t(x, y, z), M.rz(g), M.s(1, len, 1));
+const INTERNOS = new Set(['guiche', 'sala', 'casa', 'quarto', 'porta', 'porao', 'fardas']);
+// enquadramentos: [nome, x, z, y]
+const QUADRO = {
+  geral: (k, x, z, y, g) => orb(k, [x, y ?? 8, z - 2], null, 42, 35, 0.16 * g, -0.04 * g, 6, 4, 46),
+  medio: (k, x, z, y, g) => orb(k, [x, y ?? 6.6, z], null, 28, 23.5, 0.14 * g, -0.03 * g, 1.8, 1, 45),
+  perto: (k, x, z, y, g) => orb(k, [x, y ?? 7.4, z], null, 16.5, 14, 0.1 * g, 0, 0.8, 0.4, 42),
+  baixo: (k, x, z, y, g) => orb(k, [x, y ?? 7, z], null, 25, 20, -0.2 * g, -0.06 * g, -4.6, -3.6, 50),
+  alto: (k, x, z, y, g) => orb(k, [x, y ?? 4, z], null, 31, 26, 0.12 * g, -0.06 * g, 17, 13, 45),
+  ceu: (k, x, z, y, g) => orb(k, [x, y ?? 16, z], [x, (y ?? 16) + 3, z], 34, 30, 0.1 * g, -0.06 * g, -9, -10, 50)
+};
+function cena(frase, onde, [tipo, x = 0, z = 0, y], atores, o = {}) {
+  const lado = CENA_N++ % 2 ? -1 : 1;
+  return [frase, (t, d, k) => {
+    TT = t; KK = k; const dentro = INTERNOS.has(onde), base = onde === 'avenida' ? avenida(t, o.m ? o.m(k) : {}) : dentro ? [lugar(onde)] : fora(onde, t), g = onde === 'avenida' || onde === 'beco' ? lado * 0.6 : lado;
+    const c = QUADRO[tipo](k, x, z, y, g); if (o.treme) treme(c, t, o.treme);
+    return { ...(dentro ? DENTRO : {}), ...(o.clima ? { clima: o.clima } : {}), L: [...base, ...atores(t, k)].flat(Infinity), c };
+  }];
+}
+const Po = n => POSES[n](TT), Mk = (x, z, g = 0, s = 1) => por('regra', M.t(x, 0, z), M.ry(g), M.s(s));
+// pessoa deitada (dormindo ou caída) e pessoa suspensa por um fio
+const Deita = (tipo, x, y, z) => pessoa(tipo, 0, 0, 0, 0, { boca: 'sorriso', bE: [0, 0.05], bD: [0, 0.05] }).map(o => ({ ...o, m: M.de(M.t(x, y, z), M.rz(PI / 2), o.m) }));
+const Voa = (tipo, x, y, z, giro = 0, ato = 'tremer', boca = 'susto') => { const b = y + 0.35 * Math.sin(TT * 3 + x * 2); return [...Pe(tipo, x, z, ato, boca, giro, b), Fio(x, b + 6.4 * TIPOS[tipo].esc, z - 0.9)]; };
