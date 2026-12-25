@@ -88,7 +88,7 @@ function atuar(ato, t, i = 0) {
   if (ato === 'maos') return { bE: [1.5 + 0.12 * s, -0.5], bD: [1.5 - 0.12 * s, -0.5], inclina: 0.05, cab: [0.05, 0.1 * r, 0] };
   if (ato === 'triste') return { bE: [0.35, -0.15], bD: [0.35, -0.15], inclina: 0.12, cab: [0.28 + 0.03 * r, 0.06 * r, 0], boca: 'triste' };
   if (ato === 'escrever') return { bD: [1.05 + 0.12 * Math.sin(t * 11), -0.15], bE: [0.9, -0.2], inclina: 0.14, cab: [0.2, 0.05 * r, 0] };
-  if (ato === 'erguer') return { bE: [2.6, 0.3 + 0.06 * s], bD: [2.6, 0.3 - 0.06 * s], cab: [-0.15, 0, 0] };
+  if (ato === 'erguer') return { bE: [0.35, 2.15 + 0.06 * s], bD: [0.35, 2.15 - 0.06 * s], cab: [-0.15, 0, 0] };
   return B;
 }
 const gente = (tipo, x, z, giro, ato, t, extra = {}, y = 0) => pessoa(tipo, x, y, z, giro, { ...atuar(ato, t, x * 1.3 + z), ...extra });
