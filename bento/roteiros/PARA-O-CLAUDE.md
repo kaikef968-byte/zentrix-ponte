@@ -20,3 +20,8 @@ mesmo roteiro e a mesma narração, para ele comparar com a versão antiga.
 - Falas em bento/roteiros/daniel-falas.txt. Versículo Daniel 6:22 (NVI).
 - Devolver código e vídeo real 1080x1920 abaixo de 95 MB em
   bento/episodio-daniel/saida-real.mp4, com commit e push. Não postar nada.
+
+## Referência aprovada dos personagens (baixar, expira 27/12/2026)
+- Ficha Bento + Jesus aprovados: https://muse.ai/files/1444160448789148/3891515797662248/im69ze1de5ddrvwqt0fwahap/ficha-bento-jesus-aprovados.jpg
+- Ficha Jesus com bigode juntando na barba (aprovado): https://muse.ai/files/1444160448789148/1711288793805368/8s8rqwtw7qrxf610cev5s4vj/ficha-jesus-bigode-aprovado.jpg
+Usar essas fichas como fonte dos dois, sem redesenhar. O JPG antigo do Downloads sem bigode NÃO vale.
