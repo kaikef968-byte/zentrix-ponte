@@ -1,12 +1,16 @@
 'use strict';
 /* Secundários em blocos, no mesmo traço da ficha aprovada (olhos ovais, sorriso de meia-lua, faixa na diagonal),
-   com roupas da Babilônia; os leões mansos, o anjo, o gatinho do quintal. Bento e Jesus NÃO são desenhados aqui:
-   eles vêm da ficha (arte/*.png). */
+   incluindo Bento e Jesus (mesmo molde de todos), com roupas da Babilônia; os leões mansos, o anjo, o gatinho do quintal. As cores e os traços do Bento e do
+   Jesus vêm da ficha aprovada com bigode. */
 const G = { gente: {}, boca: {}, lugar: {}, coisa: {} };
 const PRETO = 0x14110f;
 const peca = f => { const b = new Malha(); f(b); return b.gpu(); };
 
 const TIPOS = {
+  // Bento: menino de cabelo espetado, colete azul-petroleo com tres botoes, manga clara, bermuda e sapato marrom
+  bento:   { manto: 0x0f858c, manga: 0xe9ddc2, bermuda: 0xd6ac66, pele: 0xdc9d66, cabelo: 0x55301e, espetos: 1, botoes: 1, esc: 0.84 },
+  // Jesus: tunica branca, faixa vermelha na diagonal, cinto, bigode juntando na barba e aureola dourada
+  jesus:   { manto: 0xeadcba, faixa: 0xbc1820, cinto: 0x70411d, pele: 0xdc9d66, cabelo: 0x55301e, barba: 0x55301e, aureola: 1, nuca: 1, esc: 1.02 },
   daniel:  { manto: 0x1f6fd0, faixa: 0xf2b91f, pele: 0xd99a62, cabelo: 0x4a2a18, barba: 0x5c3a22, gorro: 0xf4ead2 },
   rei:     { manto: 0x6a2bb0, faixa: 0xf2b91f, pele: 0xc98a58, cabelo: 0x1d1410, barba: 0x1d1410, coroa: 1, capa: 0xc4232c, esc: 1.04 },
   inveja1: { manto: 0xe0641c, faixa: 0x16566e, pele: 0xc58250, cabelo: 0x2b170c, barba: 0x2b170c, turbante: 0x8c1f30, bravo: 1 },
@@ -21,8 +25,9 @@ function montarPessoa(o) {
   const L = o.luz || 0;
   const corpo = peca(b => {
     b.mat(o.manto, TECIDO, 0.12, 0, L).cx(0, 2.0, 0, 3.4, 3.9, 1.9, 0.14, 2);
-    b.mat(o.faixa, PLASTICO, 0.35, 0, L).em(M.de(M.t(0, 2.0, 0), M.rz(-0.68)), q => q.caixa(0.6, 4.5, 2.06, 0.06, 1));
-    b.mat(o.faixa, MADEIRA, 0.2, 0, L).cx(0, 0.25, 0, 3.52, 0.34, 2.02, 0.05, 1);
+    if (o.faixa) { b.mat(o.faixa, PLASTICO, 0.35, 0, L).em(M.de(M.t(0, 2.0, 0), M.rz(-0.68)), q => q.caixa(0.6, 4.5, 2.06, 0.06, 1));
+      b.mat(o.cinto || o.faixa, MADEIRA, 0.2, 0, L).cx(0, 0.25, 0, 3.52, 0.34, 2.02, 0.05, 1); }
+    if (o.botoes) { b.mat(0xf1e6cc, TECIDO, 0.1).em(M.t(0, 0, 0.93), q => q.chapa([[-0.62, 3.97], [0.62, 3.97], [0, 3.05]], 0.08, 0.02)); for (const [y, c] of [[2.6, 0xe4541c], [1.75, 0x2b3f47], [0.9, 0xe4541c]]) b.mat(c, PLASTICO, 0.6).bola(0, y, 0.98, 0.17, 0.17, 0.08, 12); b.mat(0x0a656b, TECIDO, 0.1).cx(0, 1.55, 0.96, 0.09, 3.0, 0.05, 0.02, 1).cx(0, 0.14, 0, 3.46, 0.22, 1.96, 0.04, 1); }
     b.mat(o.pele, PLASTICO, 0.22).cx(0, 4.1, 0, 1.3, 0.6, 1.2, 0.1);
     if (o.capa) b.mat(o.capa, TECIDO, 0.2).em(M.t(0, 0.6, -1.15), q => q.caixa(3.9, 6.6, 0.35, 0.14, 3, p => [p[0] * (1 - p[1] / 22), p[1], p[2]]));
     if (o.asas) for (const s of [-1, 1]) for (let i = 0; i < 6; i++) b.mat(0xffffff, PLASTICO, 0.4, 0, 0.75).em(M.de(M.t(s * (1.7 + i * 0.62), 3.7 + Math.sin(i * 0.55) * 1.25, -1.15 - i * 0.04), M.rz(s * (0.55 - i * 0.12))), q => q.caixa(0.75, 4.2 - i * 0.38, 0.28, 0.3, 3, p => [p[0], p[1] - 1.1, p[2]]));
@@ -31,18 +36,23 @@ function montarPessoa(o) {
     const cy = 1.5; b.mat(o.pele, PLASTICO, 0.22, 0, L * 0.5).cx(0, cy, 0, 2.9, 2.7, 2.6, 0.18, 3);
     b.mat(o.cabelo, CABELO, 0.2, 0, L * 0.5).cx(0, cy + 1.25, -0.1, 3.1, 0.7, 2.85, 0.14, 2).cx(0, cy + 0.2, -1.12, 3.1, 2.6, 0.7, 0.14, 2);
     for (const s of [-1, 1]) b.cx(s * 1.48, cy + 0.35, -0.15, 0.3, 1.9, 2.2, 0.08, 1);
+    if (o.espetos) { b.mat(o.cabelo, CABELO, 0.2); for (const [x, y, a, h] of [[-1.15, 1.5, 0.62, 1.15], [-0.55, 1.55, 0.3, 1.55], [0.12, 1.57, 0.02, 1.75], [0.75, 1.55, -0.34, 1.45], [1.2, 1.45, -0.7, 1.15]]) for (const z of [0.55, -0.55]) b.em(M.de(M.t(x, cy + y, z - 0.1), M.rz(a)), q => q.cil(0.46, 0, h * (z > 0 ? 1 : 0.85), 4)); for (const s of [-1, 1]) b.em(M.de(M.t(s * 0.72, cy + 1.02, 1.31), M.rz(s * 0.22)), q => q.caixa(1.35, 0.42, 0.16, 0.04, 1)); }
+    if (o.nuca) { b.mat(o.cabelo, CABELO, 0.2); for (const s of [-1, 1]) b.cx(s * 1.46, cy - 0.45, -0.3, 0.42, 1.9, 1.9, 0.1, 2); b.cx(0, cy - 0.55, -1.12, 3.1, 1.7, 0.7, 0.14, 2); }
+    if (o.aureola) { const P = []; for (let i = 0; i <= 28; i++) P.push([Math.cos(i / 14 * PI) * 1.15, cy + 2.45 + Math.sin(i / 14 * PI) * 0.16, -0.1 + Math.sin(i / 14 * PI) * 1.15]); b.mat(0xffc81e, PLASTICO, 0.85, 0, 0.75).tubo(P, () => [0.17, 0.17], 8, [0, 1, 0]); }
     b.mat(PRETO, PLASTICO, 0.45); for (const s of [-1, 1]) b.bola(s * 0.55, cy + 0.12, 1.31, 0.17, 0.25, 0.06, 10);
     if (o.bravo) { b.mat(o.cabelo, CABELO, 0.2); for (const s of [-1, 1]) b.em(M.de(M.t(s * 0.58, cy + 0.55, 1.34), M.rz(s * 0.36)), q => q.caixa(0.7, 0.16, 0.08, 0.03)); }
+    // bigode do Jesus: cheio e emendado nas laterais da barba
+    if (o.aureola) { b.mat(o.barba, CABELO, 0.2); for (const s of [-1, 1]) b.em(M.de(M.t(s * 0.47, cy - 0.45, 1.34), M.rz(-s * 0.2)), q => q.caixa(1.0, 0.36, 0.2, 0.09)); }
     if (o.barba) { b.mat(o.barba, CABELO, 0.2); for (const s of [-1, 1]) b.cx(s * 1.08, cy - 0.65, 1.18, 0.75, 1.3, 0.4, 0.1, 2).em(M.de(M.t(s * 0.4, cy - 0.45, 1.36), M.rz(-s * 0.18)), q => q.caixa(0.85, 0.2, 0.16, 0.06)); b.cx(0, cy - 1.45, 1.15, 2.5, 0.85, 0.5, 0.14, 2).cx(0, cy - 2.05, 1.05, 1.4, 0.55, 0.42, 0.14, 2); }
     if (o.gorro) b.mat(o.gorro, TECIDO, 0.2).cx(0, cy + 1.7, -0.1, 3.0, 0.75, 2.7, 0.22, 3).mat(o.faixa, PLASTICO, 0.4).cx(0, cy + 1.42, -0.1, 3.18, 0.3, 2.9, 0.06, 1);
     if (o.turbante) b.mat(o.turbante, TECIDO, 0.25).cx(0, cy + 1.75, -0.1, 3.3, 0.9, 3.0, 0.4, 3).cx(0, cy + 2.4, -0.1, 2.2, 0.7, 2.2, 0.35, 3).mat(0xf2b91f, PLASTICO, 0.8, 0, 0.3).bola(0, cy + 1.85, 1.45, 0.25);
     if (o.coroa) { b.mat(0xffc51c, PLASTICO, 0.85, 0, 0.22).cx(0, cy + 1.75, 0, 3.0, 0.6, 2.75, 0.07, 1); for (let i = 0; i < 5; i++) b.em(M.t(-1.2 + i * 0.6, cy + 2.0, 1.15), q => q.cil(0.27, 0, i % 2 ? 0.75 : 1.1, 4)).em(M.t(-1.2 + i * 0.6, cy + 2.0, -1.15), q => q.cil(0.27, 0, 0.8, 4)); b.mat(0xd0202c, PLASTICO, 0.8, 0, 0.2).bola(0, cy + 1.75, 1.4, 0.2); }
     if (o.elmo) b.mat(0xc9a14a, PLASTICO, 0.85).cx(0, cy + 1.55, -0.1, 3.15, 0.9, 2.95, 0.4, 3).em(M.t(0, cy + 1.9, -0.1), q => q.cil(0.5, 0, 1.1, 10));
   });
-  const braco = peca(b => b.mat(o.manto, TECIDO, 0.12, 0, L).cx(0, -1.0, 0, 1.25, 2.6, 1.4, 0.12, 2).mat(o.pele, PLASTICO, 0.25, 0, L * 0.5).cx(0, -3.0, 0, 1.15, 1.6, 1.15, 0.12, 2));
-  const perna = peca(b => b.mat(o.pele, PLASTICO, 0.2).cx(0, -2.0, 0, 1.4, 3.6, 1.4, 0.1, 1).mat(0x5a3418, MADEIRA, 0.2).cx(0, -3.85, 0.25, 1.55, 0.5, 2.0, 0.12, 2));
-  const saia = peca(b => { const alto = o.curto ? 2.4 : 3.7; b.mat(o.manto, TECIDO, 0.1, 0, L).em(M.t(0, -alto / 2 + 0.15, 0), q => q.caixa(3.45, alto, 1.98, 0.12, 2, p => { const k = 1.1 - 0.12 * (p[1] / alto + 0.5); return [p[0] * k, p[1], p[2] * k]; })); b.mat(o.faixa, PLASTICO, 0.3, 0, L).cx(0, -alto + 0.35, 0, 3.86, 0.26, 2.22, 0.05, 1); });
-  const joelho = peca(b => b.mat(o.manto, TECIDO, 0.1, 0, L).cx(0, -0.55, 0.25, 3.9, 1.5, 2.9, 0.4, 3).cx(0, -0.9, -1.5, 3.3, 0.8, 2.2, 0.3, 2));
+  const braco = peca(b => b.mat(o.manga || o.manto, TECIDO, 0.12, 0, L).cx(0, -1.0, 0, 1.25, 2.6, 1.4, 0.12, 2).mat(o.pele, PLASTICO, 0.25, 0, L * 0.5).cx(0, -3.0, 0, 1.15, 1.6, 1.15, 0.12, 2));
+  const perna = peca(b => { b.mat(o.pele, PLASTICO, 0.2).cx(0, -2.0, 0, 1.4, 3.6, 1.4, 0.1, 1).mat(0x5a3418, MADEIRA, 0.2).cx(0, -3.85, 0.25, 1.55, 0.5, 2.0, 0.12, 2); if (o.bermuda) b.mat(o.bermuda, TECIDO, 0.1).cx(0, -0.85, 0, 1.56, 1.9, 1.62, 0.1, 1); });
+  const saia = peca(b => { if (o.bermuda) return void b.mat(o.bermuda, TECIDO, 0.1).cx(0, -0.15, 0, 3.3, 0.6, 1.8, 0.08, 1); const alto = o.curto ? 2.4 : 3.7; b.mat(o.manto, TECIDO, 0.1, 0, L).em(M.t(0, -alto / 2 + 0.15, 0), q => q.caixa(3.45, alto, 1.98, 0.12, 2, p => { const k = 1.1 - 0.12 * (p[1] / alto + 0.5); return [p[0] * k, p[1], p[2] * k]; })); b.mat(o.faixa, PLASTICO, 0.3, 0, L).cx(0, -alto + 0.35, 0, 3.86, 0.26, 2.22, 0.05, 1); });
+  const joelho = peca(b => { if (o.bermuda) { for (const s of [-1, 1]) b.mat(o.bermuda, TECIDO, 0.1).cx(s * 0.85, -0.4, 0.35, 1.55, 1.4, 2.2, 0.15, 2).mat(o.pele, PLASTICO, 0.2).cx(s * 0.85, -0.82, -1.3, 1.4, 0.65, 2.3, 0.12, 2).mat(0x5a3418, MADEIRA, 0.2).cx(s * 0.85, -0.82, -2.6, 1.5, 0.75, 0.55, 0.12, 2); } else b.mat(o.manto, TECIDO, 0.1, 0, L).cx(0, -0.55, 0.25, 3.9, 1.5, 2.9, 0.4, 3).cx(0, -0.9, -1.5, 3.3, 0.8, 2.2, 0.3, 2); });
   return { corpo, cabeca, braco, perna, saia, joelho, esc: o.esc || 1, barba: !!o.barba };
 }
 function montarElenco() {

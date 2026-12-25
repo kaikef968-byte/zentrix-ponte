@@ -3,7 +3,7 @@
 #   .\render.ps1 -Quadros "0,9.9"   so fotos desses segundos, em saida\
 #   .\render.ps1 -Quadros cenas     uma foto de cada tomada
 #   .\render.ps1 -Segundos 5        so o comeco, para teste
-param([string]$Quadros = '', [string]$Ponto = '0.6', [double]$Segundos = 0, [switch]$SemGpu, [switch]$Ponte, [int]$ParadoMin = 5, [int]$LimiteMin = 480)
+param([string]$Quadros = '', [string]$Ponto = '0.6', [double]$Segundos = 0, [switch]$SemGpu, [switch]$Ponte, [switch]$Analise, [int]$ParadoMin = 5, [int]$LimiteMin = 480)
 $ErrorActionPreference = 'Stop'
 $inv = [Globalization.CultureInfo]::InvariantCulture
 $nome = 'bento-daniel' + $(if ($Segundos -gt 0) { '-parcial' }) + '.mp4'
@@ -12,10 +12,11 @@ New-Item -ItemType Directory -Force $saida | Out-Null
 $nav = @("$env:ProgramFiles\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Google\Chrome\Application\chrome.exe", "$env:LOCALAPPDATA\Google\Chrome\Application\chrome.exe", "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $nav) { throw 'Nao achei Chrome nem Edge.' }
 $modo = if ($Quadros) { "quadros=$Quadros&ponto=$Ponto" } else { 'render=1' + $(if ($Segundos -gt 0) { '&segundos=' + $Segundos.ToString($inv) }) }
+if ($Analise) { $modo = 'analise=1' }
 if ($Ponte) { $modo += '&taxa=5600000' }
 if (-not $SemGpu) { $modo += '&gpu=1' }
 $perfil = Join-Path $env:TEMP ('bento-' + [guid]::NewGuid().ToString('N'))
-$arqs = 'index.html', 'motor.js', 'elenco.js', 'cidade.js', 'episodio.js', 'cenas.js', 'audio.js', 'sons.js', 'filme.js', 'arte/bento.png', 'arte/jesus.png'
+$arqs = 'index.html', 'motor.js', 'elenco.js', 'cidade.js', 'episodio.js', 'cenas.js', 'audio.js', 'alinhar.js', 'sons.js', 'filme.js'
 # pede ao Windows uma porta livre
 $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 0); $l.Start(); $Porta = $l.LocalEndpoint.Port; $l.Stop()
 $srv = New-Object Net.HttpListener
@@ -51,12 +52,12 @@ try {
       }
     } else {
       $pedido = if ($rota -eq '/') { 'index.html' } else { $rota.TrimStart('/') }
-      $narracao = Join-Path $saida 'audio\bento-daniel-narracao.mp3'
+      $narracao = Join-Path $saida 'audio\bento-daniel-narracao-voz2.mp3'
       if ($pedido -eq 'narracao.mp3' -and (Test-Path $narracao)) {
         $d = [IO.File]::ReadAllBytes($narracao); $c.Response.ContentType = 'audio/mpeg'; $c.Response.OutputStream.Write($d, 0, $d.Length)
       } elseif ($arqs -contains $pedido) {
         $d = [IO.File]::ReadAllBytes((Join-Path $PSScriptRoot $pedido))
-        $c.Response.ContentType = if ($pedido -like '*.js') { 'text/javascript; charset=utf-8' } elseif ($pedido -like '*.png') { 'image/png' } else { 'text/html; charset=utf-8' }
+        $c.Response.ContentType = if ($pedido -like '*.js') { 'text/javascript; charset=utf-8' } else { 'text/html; charset=utf-8' }
         $c.Response.OutputStream.Write($d, 0, $d.Length)
       } else { $c.Response.StatusCode = 404 }
     }

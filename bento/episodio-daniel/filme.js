@@ -1,11 +1,8 @@
 'use strict';
-/* Monta cada quadro (cena 3D, Bento e Jesus por cima, legenda) e grava o MP4 no próprio navegador.
+/* Monta cada quadro (cena 3D, enfeites, legenda) e grava o MP4 no próprio navegador.
    Todo quadro depende só do tempo t: o render é sempre igual. */
 const FPS = 30, QUADROS = Math.round(FPS * EP.duracao);
 let TAXA_VIDEO = 0, tela2d, cena3d, atual = -1;
-const ARTE = {};
-/* pés (x, y) dentro de cada recorte e unidades do mundo por pixel da ficha */
-const PES = { bento: [226, 722], jesus: [263.5, 869] }, UN = 10.5 / 715;
 const DESTAQUE = /leoes|daniel|deus|jesus|anjo|bento|medo|orar|orava|orou|orando/;
 const semAcento = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
 
@@ -15,13 +12,6 @@ function projetor(c) {
   const f = (x, y, z) => { const w = vp[3] * x + vp[7] * y + vp[11] * z + vp[15], p = M.p(vp, [x, y, z]); return [540 + p[0] / w * 540, 960 - p[1] / w * 960]; };
   f.escala = (x, y, z) => 960 / (Math.tan(c.fov / 2) * (vp[3] * x + vp[7] * y + vp[11] * z + vp[15])); // pixels por unidade
   return f;
-}
-function desenharSprites(g, lista, P) {
-  for (const s of lista) {
-    const x = s.x + (s.jx || 0), [px, py] = P(x, s.y, s.z), e = P.escala(x, s.y + 5, s.z), k = e * UN, img = ARTE[s.q], [ox, oy] = PES[s.q], a = s.a === undefined ? 1 : s.a, alto = (s.dy || 0) * e;
-    g.save(); g.globalAlpha = 0.32 * a * (1 - Math.min(0.6, (s.dy || 0) * 0.3)); g.fillStyle = '#0c2408'; g.beginPath(); g.ellipse(px, py, 2.7 * e, 0.5 * e, 0, 0, 2 * PI); g.fill(); g.restore();
-    g.save(); g.globalAlpha = a; g.imageSmoothingQuality = 'high'; g.translate(px, py - alto); g.rotate(s.rot || 0); g.scale(k, k * s.sy); g.drawImage(img, -ox, -oy); g.restore();
-  }
 }
 function legenda(g, t) {
   const L = EP.palavras; if (t < L[0][0] - 0.01) return;
@@ -35,7 +25,7 @@ function legenda(g, t) {
   g.save(); g.translate(540, 1525); g.scale(k, k); g.lineWidth = tam * 0.24; g.strokeStyle = '#140b24'; g.strokeText(txt, 0, 0); g.fillStyle = DESTAQUE.test(semAcento(txt)) ? '#ffd21f' : '#ffffff'; g.fillText(txt, 0, 0); g.restore();
 }
 function referencia(g, t) { // referência pequena enquanto o versículo é falado
-  const a = suave(80.84, 81.2, t) * (1 - suave(91.0, 91.3, t)); if (a <= 0) return;
+  const a = suave(novoTempo(80.84), novoTempo(81.2), t) * (1 - suave(novoTempo(91.0), novoTempo(91.3), t)); if (a <= 0) return;
   g.save(); g.globalAlpha = a; g.font = '900 46px "Arial Black", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(20,11,36,.78)'; g.beginPath(); g.roundRect(360, 1630, 360, 78, 39); g.fill(); g.fillStyle = '#ffe58a'; g.fillText('Daniel 6:22', 540, 1672); g.restore();
 }
 function quadro(t) {
@@ -46,8 +36,7 @@ function quadro(t) {
   NOITE = r.noite; CENTRO = r.centro; CEU = r.ceu; desenhar(r.L, r.c, t);
   const g = tela2d, e = LARG / 1080; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(cena3d, 0, 0); g.setTransform(e, 0, 0, e, 0, 0);
   const P = projetor(r.c);
-  if (r.under) r.under(g, P);
-  if (r.spr) desenharSprites(g, r.spr, P);
+  if (r.under) { g.save(); g.globalAlpha = 0.3; r.under(g, P); g.restore(); } // brilho leve: nao pode lavar a cara dos personagens
   if (r.over) r.over(g, P);
   referencia(g, t); legenda(g, t);
 }
@@ -100,12 +89,16 @@ async function exportar(cv, aviso, total, gpu, som) {
 
 // ---------- página ----------
 (async () => {
-  const cv = document.getElementById('tela'), info = document.getElementById('info'), arg = new URLSearchParams(location.search), auto = arg.has('render') || arg.has('quadros');
+  const cv = document.getElementById('tela'), info = document.getElementById('info'), arg = new URLSearchParams(location.search), auto = arg.has('render') || arg.has('quadros') || arg.has('analise');
   const manda = (rota, corpo) => fetch(rota, { method: 'POST', body: corpo }).then(r => { if (!r.ok) throw new Error('Servidor respondeu ' + r.status); });
   try {
     TAXA_VIDEO = parseFloat(arg.get('taxa')) || 0; cv.width = 1080; cv.height = 1920;
     cena3d = document.createElement('canvas'); cena3d.width = cv.width; cena3d.height = cv.height; tela2d = cv.getContext('2d', { alpha: false });
-    for (const q of ['bento', 'jesus']) { ARTE[q] = new Image(); ARTE[q].src = `arte/${q}.png`; await ARTE[q].decode(); }
+    if (arg.has('analise')) {
+      const x = misturar(await lerNarracao()), L = EP.palavras, peso = L.map((p, i) => { const q = L[i + 1], d = p[1] - p[0]; return Math.max(0.08, q && q[0] - p[0] < d + 0.12 ? q[0] - p[0] : d); });
+      const r = alinhar(L.map(p => p[2]), peso, pausas(x));
+      await manda('/log', 'RESULTADO ' + JSON.stringify({ dur: x.length / TAXA, t: r.t.map(v => v.map(n => +n.toFixed(2))), trechos: r.trechos })); return void await manda('/fim', 'ok');
+    }
     iniciarMotor(cena3d); montarElenco(); montarLugares(); montarPlacas();
     if (arg.has('quadros')) {
       if (arg.get('quadros') === 'cenas') { const ponto = parseFloat(arg.get('ponto')) || 0.6; arg.set('quadros', TOMADAS.map((c, i) => (c[0] + ((i + 1 < TOMADAS.length ? TOMADAS[i + 1][0] : EP.duracao) - c[0]) * ponto).toFixed(2)).join(',')); }

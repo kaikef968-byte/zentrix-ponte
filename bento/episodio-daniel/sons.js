@@ -28,7 +28,7 @@ function cama(y) {
   const PARTES = [[0, 'C G Am F'], [6.1, 'Am F Dm E'], [13.1, 'F C G C'], [25.6, 'Am Dm Am E'], [38.8, 'F C G Am'], [50.1, 'Am Dm F E'], [62.4, 'F G C Am'], [79.1, 'C F G C'], [94.9, 'F C G C']];
   const dur = y.length / TAXA, passo = 2.4;
   for (let n = 0, t = 0; t < dur; n++, t += passo) {
-    let p = PARTES[0]; for (const q of PARTES) if (q[0] <= t + 0.6) p = q; const L = p[1].split(' '), c = N[L[n % L.length]];
+    let p = PARTES[0]; for (const q of PARTES) if (novoTempo(q[0]) <= t + 0.6) p = q; const L = p[1].split(' '), c = N[L[n % L.length]];
     for (let i = 0; i < c.length; i++) for (const d of [-0.35, 0.35]) somar(y, t - 0.25, passo + 0.5, (s, k) => seno((c[i] + d) * s + i * 0.21) * 0.0085 * Math.min(1, k * 5, (1 - k) * 5));
     for (let j = 0; j < 4; j++) { const f = c[[1, 2, 3, 2][j]] * 2; somar(y, t + j * 0.6, 0.6, s => (seno(f * s) + 0.25 * seno(2 * f * s)) * 0.011 * Math.exp(-s * 6) * Math.min(1, s * 250)); }
   }
