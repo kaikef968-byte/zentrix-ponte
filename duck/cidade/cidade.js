@@ -14,9 +14,9 @@ const PLACAS = [
   ['PAGUE AQUI', VM, BR], ['PARE', VM, BR], ['PROIBIDO', BR, VM], ['R$ 50', PR, '#ff5a48'], ['REGRA', BR, VM], ['PROIBIDO', VM, BR], ['PADARIA', '#4a1a16', BR], ['ESCOLA', PR, BR],
   ['MERCADO', '#4a1a16', BR], ['PENHOR', PR, '#ff5a48'], ['FISCAL', CZ, PR], ['SENHA|9.999', PR, '#ff5a48'], ['PAGUE PRA|PASSAR', BR, VM], ['PROIBIDO|PARAR', VM, BR], ['TAXA DE|CALÇADA', BR, VM], ['VOCÊ|DEVE', VM, BR],
   ['MULTA', BR, VM], ['CATRACA', PR, BR], ['SORRIA, VOCÊ|ESTÁ SENDO|COBRADO', PR, BR], ['LOJA|OFICIAL', PR, '#e8c27a'], ['R$ 9.999', BR, PR], ['OBEDEÇA', VM, BR], ['PROCURA-SE|QUEM NÃO|PAGOU', BR, PR], ['', PR, BR]];
-function pintarPlacas() { // EP.placas = { 13: ['PROIBIDO|ASSOBIAR', fundo, tinta] } troca as do episódio; a 12 é sempre o carimbo
+function pintarPlacas(marca) { // EP.placas = { 13: ['PROIBIDO|ASSOBIAR', fundo, tinta] } troca as do episódio; a 12 é sempre o marcador do episódio
   const c = document.createElement('canvas'); c.width = c.height = 2048; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
-  const lista = PLACAS.map((p, i) => (EP.placas && EP.placas[i]) || (i === 12 ? [quebra(EP.carimbo), BR, VM] : p));
+  const lista = PLACAS.map((p, i) => (i !== 12 && EP.placas && EP.placas[i]) || (i === 12 ? [marca || (EP.marcador ? EP.marcador.titulo + '|' + EP.marcador.valores[0][1] : 'VOCÊ|DEVE'), BR, VM] : p));
   lista.forEach(([txt, fundo, tinta], i) => {
     const x = i % 4 * 512, y = (i >> 2) * 256; g.fillStyle = fundo; g.fillRect(x, y, 512, 256); g.strokeStyle = tinta; g.lineWidth = 12; g.strokeRect(x + 16, y + 16, 480, 224);
     const L = txt.split('|'); let t = L.length > 2 ? 70 : L.length > 1 ? 102 : 150; do { t -= 4; g.font = `900 ${t}px "Arial Black", Arial, sans-serif`; } while (Math.max(...L.map(l => g.measureText(l).width)) > 440); g.fillStyle = tinta; L.forEach((l, k) => g.fillText(l, x + 256, y + 134 + (k - (L.length - 1) / 2) * t * 1.08));

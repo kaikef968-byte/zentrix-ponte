@@ -2,12 +2,13 @@
 /* ABERTURA VARIÁVEL: os 3 primeiros segundos de cada episódio são uma cena própria da regra dele.
    A abertura é escrita em cenas.js com abertura({ lugar, camera, pose, ... }) e o programa NÃO gera o vídeo se:
    - as tomadas dos 3 primeiros segundos não forem de abertura;
-   - faltar o carimbo;
+   - houver carimbo ou placa de nome, ou faltar o marcador, a cobrança em cena ou a regra falada;
+   - o lugar principal for o mesmo do episódio anterior;
    - o lugar, a câmera ou a pose repetirem os do episódio anterior, ou dois deles repetirem os de qualquer outro.
    Depois de aprovar um episódio, some a linha dele em USADAS (novo-episodio.ps1 copia esta lista). */
 
-const USADAS = [ // [episódio, lugar, câmera, pose]
-  ['07', 'rua-antiga', 'frente', 'aceno'], ['08', 'rua-antiga', 'frente', 'aceno'], ['09', 'rua-antiga', 'frente', 'aceno']
+const USADAS = [ // [episódio, lugar da abertura, câmera, pose, lugar principal]
+  ['07', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'], ['08', 'rua-antiga', 'frente', 'aceno', 'rua-antiga'], ['09', 'rua-antiga', 'frente', 'aceno', 'rua-antiga']
 ];
 
 // câmeras: (k de 0 a 1, t em segundos, alvo). Cada uma tem um jeito de chegar no Duck.
@@ -20,7 +21,8 @@ const CAMERAS = {
   espia: (k, t, a) => orb(k, V.add(a, [3.2, 0.4, 0]), V.add(a, [0.6, 0.4, 0]), 22, 21, -0.3, -0.05, 0.6, 1.0, 43, -0.06 * (1 - k)), // entra de lado, torta, como quem espia
   cara: (k, t, a) => orb(k, V.add(a, [0, 2.6, 1]), V.add(a, [0, 0.4, 0]), 8.5, 23, 0.06, -0.1, 0.4, 2.4, 42),                     // começa colada no rosto e abre
   teto: (k, t, a) => orb(k, V.add(a, [0, -1, 0]), a, 27, 23, 0.1, -0.04, 17, 6, 42),                                               // câmera de vigilância, no canto de cima
-  frente: (k, t, a) => orb(k, a, null, 26, 22, 0.06, -0.06, 2.2, 1.6, 44)
+  frente: (k, t, a) => orb(k, a, null, 26, 22, 0.06, -0.06, 2.2, 1.6, 44),
+  lance: (k, t, a) => orb(k, a, null, 37, 32, -0.14, 0.04, 7, 5, 44)                                                                // de longe e um pouco de cima: a cena inteira da cobrança
 };
 // poses do Duck: (t, k) => o que muda nele
 const POSES = {
@@ -48,7 +50,13 @@ function abertura(o) {
 }
 function conferirAbertura(C) {
   if (EP.livre) return; // só a demonstração da cidade usa isto
-  if (!EP.carimbo) throw new Error('Falta o carimbo no quadro 1.');
-  const minhas = C.filter(c => c.ini < 2.95).map(c => { if (!c.faz.abertura) throw new Error(`A tomada ${c.cena} está nos 3 primeiros segundos e não é uma abertura.`); return c.faz.abertura; }), antes = USADAS.filter(u => u[0] !== EP.numero), ultimo = antes.length ? antes[antes.length - 1][0] : '';
-  for (const a of minhas) for (const [ep, l, c, p] of antes) { const n = (a.lugar === l) + (a.camera === c) + (a.pose === p); if (n > 1 || (n && ep === ultimo)) throw new Error(`Abertura repetida: ${a.lugar}/${a.camera}/${a.pose} parece a do episódio ${ep} (${l}/${c}/${p}).`); }
+  if (EP.carimbo) throw new Error('Sem carimbo nem placa de nome na abertura: tire EP.carimbo.');
+  if (!EP.marcador || !EP.marcador.valores.length) throw new Error('Falta o marcador no cenário (EP.marcador).');
+  const antes = USADAS.filter(u => u[0] !== EP.numero), ultimo = antes.length ? antes[antes.length - 1] : null;
+  if (!LUGARES[EP.lugar] && EP.lugar !== 'avenida') throw new Error('Diga o lugar principal do episódio (EP.lugar).');
+  if (ultimo && EP.lugar === ultimo[4]) throw new Error(`O lugar principal "${EP.lugar}" é o mesmo do episódio ${ultimo[0]}.`);
+  const minhas = C.filter(c => c.ini < 2.95).map(c => { if (!c.faz.abertura) throw new Error(`A tomada ${c.cena} está nos 3 primeiros segundos e não é uma abertura.`); return c.faz.abertura; });
+  if (!minhas.some(a => a.regra)) throw new Error('A abertura precisa mostrar a cobrança acontecendo (regra).');
+  if (EP.palavras.filter(p => p[0] < 3).length < 9) throw new Error('A regra tem que ser falada nos 3 primeiros segundos (13 a 16 palavras).');
+  for (const a of minhas) for (const [ep, l, c, p] of antes) { const n = (a.lugar === l) + (a.camera === c) + (a.pose === p); if (n > 1 || (n && ep === ultimo[0])) throw new Error(`Abertura repetida: ${a.lugar}/${a.camera}/${a.pose} parece a do episódio ${ep} (${l}/${c}/${p}).`); }
 }

@@ -20,7 +20,7 @@ if ($Leve) { $Escala = 2 / 3; $modo += '&taxa=1050000' }
 if ($Ponte) { $modo += '&taxa=3900000' }
 if (-not $SemGpu) { $modo += '&gpu=1' }
 $perfil = Join-Path $env:TEMP ('duck-' + [guid]::NewGuid().ToString('N'))
-$arqs = 'index.html', 'motor.js', 'cidade.js', 'duck.js', 'elenco.js', 'lugares.js', 'objetos.js', 'episodio.js', 'direcao.js', 'aberturas.js', 'cenas.js', 'montagem.js', 'som.js', 'filme.js'
+$arqs = 'index.html', 'motor.js', 'cidade.js', 'duck.js', 'elenco.js', 'lugares.js', 'objetos.js', 'episodio.js', 'direcao.js', 'aberturas.js', 'cenas.js', 'montagem.js', 'som.js', 'trilha.js', 'filme.js'
 # pede ao Windows uma porta livre
 $l = New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback, 0); $l.Start(); $Porta = $l.LocalEndpoint.Port; $l.Stop()
 $srv = New-Object Net.HttpListener

@@ -257,7 +257,7 @@ void main(){
   c/=w; float ao=0.; for(int i=-1;i<=2;i++)for(int j=-1;j<=2;j++) ao+=texture(uAO,u+(vec2(i,j)-.5)*uPx*2.).r; ao/=16.;
   c*=mix(vec3(.10,.09,.16),vec3(1.),ao); c+=texture(uB,u).rgb*.13;
   c*=.70; c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2));
-  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.03);
+  float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,1.24); c*=mix(vec3(1.09,.93,.91),vec3(1.),smoothstep(.15,.85,l));
   vec2 q=u-.5; c*=1.-dot(q,q)*.42; o=vec4(c*uFade,1.);
 }`;
 

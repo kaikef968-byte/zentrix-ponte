@@ -1,36 +1,44 @@
 'use strict';
 let TAXA_VIDEO = 0; // bits por segundo da copia leve; 0 = qualidade cheia
-/* Filme do episódio: lê EP (episodio.js), monta cada cena, põe carimbo e legenda e exporta o MP4.
+/* Filme do episódio: lê EP (episodio.js), monta cada cena, põe a legenda, faz a trilha e exporta o MP4.
    Todo quadro depende só do tempo t: o render é sempre igual. */
 
 const FPS = 30, DURACAO = EP.duracao, QUADROS = Math.round(FPS * DURACAO), NUNCA = 1e6;
 const pulso = (a, b, c, d, t) => suave(a, b, t) * (1 - suave(c, d, t));
 
-// ---------- carimbo e legenda, desenhados por cima ----------
+// ---------- contagem e legenda, desenhadas por cima ----------
 let tela2d, cena3d, atual = -1;
 function letreiros(t) {
   const g = tela2d, e = LARG / 1080; g.setTransform(e, 0, 0, e, 0, 0); g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-  if (EP.carimbo && t < 2.6) {
-    const some = 1 - suave(2.2, 2.6, t), bate = 1 + 0.12 * Math.exp(-t * 9) * Math.cos(t * 30); g.save(); g.globalAlpha = some; g.translate(540, 262); g.rotate(-0.07); g.scale(bate, bate);
-    let tam = 170, linhas; do { tam -= 6; g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`; linhas = ['']; for (const p of EP.carimbo.split(' ')) { const u = linhas.length - 1, n = (linhas[u] + ' ' + p).trim(); if (linhas[u] && g.measureText(n).width > 900) linhas.push(p); else linhas[u] = n; } } while (tam > 60 && (linhas.length > 2 || linhas.some(l => g.measureText(l).width > 900)));
-    const w = Math.max(...linhas.map(l => g.measureText(l).width)) + 90, h = linhas.length * tam * 1.1 + 70; g.fillStyle = '#fff8e6'; g.strokeStyle = '#c4201a'; g.lineWidth = 20; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 28); g.fill(); g.stroke();
-    g.fillStyle = '#c4201a'; linhas.forEach((l, i) => g.fillText(l, 0, (i - (linhas.length - 1) / 2) * tam * 1.1 + tam * 0.04)); g.restore();
-  }
   if (EP.contagem && t >= EP.contagem[0] && t < EP.contagem[2]) { // contagem de dez segundos: anel que esvazia e numero que bate a cada segundo
     const [a, b, z] = EP.contagem, q = contados(t), salvo = t >= b, n = 10 - Math.floor(q + 1e-6), u = q % 1 * (b - a) / 9, bate = 1 + (salvo ? 0.2 * Math.exp(-(t - b) * 7) : 0.28 * Math.exp(-u * 8)), cor = salvo ? '#2fae4e' : n > 6 ? '#f0a01c' : n > 3 ? '#f07818' : '#d8261c';
     g.save(); g.globalAlpha = suave(a, a + 0.25, t) * (1 - suave(z - 0.3, z, t)); g.translate(870, 250); g.scale(bate, bate); g.fillStyle = '#fff8e6'; g.beginPath(); g.arc(0, 0, 138, 0, 7); g.fill(); g.lineWidth = 14; g.strokeStyle = '#120c1c'; g.stroke();
     g.lineWidth = 26; g.strokeStyle = '#e2d6bc'; g.beginPath(); g.arc(0, 0, 112, 0, 7); g.stroke(); g.strokeStyle = cor; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 112, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (salvo ? 1 : (10 - q) / 10)); g.stroke();
     g.fillStyle = cor; g.font = `900 ${n > 9 ? 112 : 136}px "Arial Black", Arial, sans-serif`; if (salvo) { g.lineWidth = 26; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-50, 4); g.lineTo(-14, 42); g.lineTo(54, -40); g.stroke(); } else g.fillText(String(n), 0, 8); g.restore();
   }
-  const L = EP.palavras; let a = 0, b = L.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (L[m][0] <= t + 1e-6) a = m; else b = m - 1; }
-  if (L.length && t < DURACAO - 0.02) {
-    const pal = L[a][1].toUpperCase(), k = 1 + 0.16 * (1 - suave(0, 0.1, t - L[a][0])); let tam = 128; g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`; const lw = g.measureText(pal).width; if (lw > 880) { tam *= 880 / lw; g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`; }
-    g.save(); g.translate(540, 1500); g.scale(k, k); g.lineWidth = 30; g.strokeStyle = '#120c1c'; g.strokeText(pal, 0, 0); g.fillStyle = '#ffffff'; if (EP.destaque.test(pal)) g.fillStyle = '#ffd21f'; g.fillText(pal, 0, 0); g.restore();
-  }
+  legenda(g, t);
+}
+// legenda pequena no terço inferior: um bloco curto de palavras, com a que está sendo dita destacada
+const BLOCOS = []; { let b = []; EP.palavras.forEach((p, i) => { b.push(i); const prox = EP.palavras[i + 1]; if (!prox || b.length === 4 || /[.?!,:;]"?$/.test(p[1]) || prox[0] - p[0] > 1.2) { BLOCOS.push(b); b = []; } }); }
+function legenda(g, t) {
+  const L = EP.palavras; if (!L.length || t >= DURACAO - 0.02) return;
+  let a = 0; while (a + 1 < L.length && L[a + 1][0] <= t + 1e-6) a++;
+  const bloco = BLOCOS.find(b => b.includes(a)); let tam = 60; const fonte = () => { g.font = `900 ${tam}px "Arial Black", Arial, sans-serif`; }; fonte();
+  const P = bloco.map(i => L[i][1].toUpperCase()), largura = () => g.measureText(P.join(' ')).width; if (largura() > 940) { tam *= 940 / largura(); fonte(); }
+  let x = 540 - largura() / 2; g.textAlign = 'left'; g.lineWidth = tam * 0.24; g.strokeStyle = '#120c1c';
+  bloco.forEach((i, n) => { g.strokeText(P[n], x, 1480); g.fillStyle = i === a ? '#ff5a48' : '#ffffff'; g.fillText(P[n], x, 1480); x += g.measureText(P[n] + ' ').width; });
+  g.textAlign = 'center';
+}
+// marcador no cenário: a placa 12 mostra o valor do momento
+let valorAtual = null;
+function marcar(t) {
+  if (!EP.marcador) return; let v = EP.marcador.valores[0][1]; for (const [s, x] of EP.marcador.valores) if (s <= t + 1e-6) v = x;
+  if (v !== valorAtual) { valorAtual = v; pintarPlacas(EP.marcador.titulo + '|' + v); }
 }
 function quadro(t) {
   let i = C.findIndex(c => t < c.fim - 1e-6); if (i < 0) i = C.length - 1; const c = C[i];
   if (i !== atual) { atual = i; T.fixaPronta = false; c.placas = false; }
+  marcar(t);
   const f = montar(c, Math.max(0, t - c.ini)); desenhar(f.lista, f.cam, t);
   tela2d.setTransform(1, 0, 0, 1, 0, 0); tela2d.drawImage(cena3d, 0, 0); letreiros(t);
 }
@@ -82,6 +90,7 @@ async function exportar(cv, aviso, total = QUADROS, gpu = false, som = null) {
     TAXA_VIDEO = parseFloat(arg.get('taxa')) || 0; const esc = parseFloat(arg.get('escala')) || 1; cv.width = Math.round(1080 * esc / 2) * 2; cv.height = Math.round(1920 * esc / 2) * 2;
     cena3d = document.createElement('canvas'); cena3d.width = cv.width; cena3d.height = cv.height; tela2d = cv.getContext('2d', { alpha: false });
     conferirAbertura(C); // os 3 primeiros segundos tem que ser uma abertura nova (aberturas.js)
+    conferirRitmo(C);
     iniciarMotor(cena3d); montarCidade(); montarDuck(); montarElenco(); montarLugares(); montarObjetos();
     if (arg.has('analise')) {
       const b = await lerNarracao(), i = pausas(misturar(b)), r = alinhar(EP.palavras.map(p => p[1]), i);
@@ -94,7 +103,10 @@ async function exportar(cv, aviso, total = QUADROS, gpu = false, som = null) {
     }
     if (arg.has('render')) {
       const x = gl.getExtension('WEBGL_debug_renderer_info'); await manda('/log', 'Desenhando com: ' + (x ? gl.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'WebGL2'));
-      const total = Math.min(QUADROS, Math.round((parseFloat(arg.get('segundos')) || DURACAO) * FPS)), voz = await lerNarracao(), Vz = voz ? volume(misturar(voz)) : null, som = voz ? await codificarSom(Vz.y, total / FPS) : null; if (Vz) await manda('/log', `Volume: ${Vz.antes.toFixed(1)} -> ${Vz.depois.toFixed(1)} LUFS, pico ${Vz.pico.toFixed(1)} dB`); await manda('/log', som ? 'Com narração' : 'Sem narração: vídeo mudo'); const v = await exportar(cv, async n => { if (n % 30 === 0 || n === total) await manda('/log', `quadro ${n}/${total}`); }, total, arg.has('gpu'), som); await manda('/video', v); if (som) await manda('/log', await conferirSom(v, Vz.y)); return void await manda('/fim', 'ok');
+      const total = Math.min(QUADROS, Math.round((parseFloat(arg.get('segundos')) || DURACAO) * FPS)), voz = await lerNarracao(), Vz = voz ? volume(misturar(voz)) : null, mix_ = sonorizar(Vz && Vz.y, total / FPS, C), som = await codificarSom(mix_.y, total / FPS);
+      if (Vz) await manda('/log', `Volume da voz: ${Vz.antes.toFixed(1)} -> ${Vz.depois.toFixed(1)} LUFS`); await manda('/log', voz ? 'Com narração, cama de som e efeitos' : 'Sem narração: só cama de som e efeitos');
+      await manda('/log', `Efeitos: ${mix_.efeitos.length} (${(mix_.efeitos.length / (total / FPS) * 60).toFixed(1)} por minuto). Silêncio: ${(silencio(mix_.y) * 100).toFixed(1)}%`); await manda('/log', resumoRitmo(C));
+      const v = await exportar(cv, async n => { if (n % 30 === 0 || n === total) await manda('/log', `quadro ${n}/${total}`); }, total, arg.has('gpu'), som); await manda('/video', v); await manda('/log', await conferirSom(v, mix_.y));  return void await manda('/fim', 'ok');
     }
     let ocupado = false, ini = performance.now();
     const gira = () => { if (!ocupado) quadro(((performance.now() - ini) / 1000) % DURACAO); requestAnimationFrame(gira); }; gira(); info.textContent = 'Prévia ao vivo';

@@ -2,7 +2,7 @@
 
 A cidade própria do canal do Duck, feita só com código. Todo episódio novo do Duck usa esta cidade e nenhuma outra. Os episódios 07, 08 e 09 ficam como estão.
 
-O vídeo `saida-real.mp4` é uma demonstração de 42 segundos, sem som: cinco exemplos de abertura e uma volta pelos lugares. Nada foi postado.
+O vídeo `saida-real.mp4` é uma demonstração de 30 segundos no ritmo novo: sem narração, só legenda, cama de som e efeitos. Nada foi postado.
 
 ## Identidade
 
@@ -23,21 +23,30 @@ Climas para qualquer lugar: `dia`, `tarde`, `noite` e `dentro`.
 ## Começar um episódio
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File duck/cidade/novo-episodio.ps1 -Numero 10 -Carimbo "NÃO PISQUE"
+powershell -ExecutionPolicy Bypass -File duck/cidade/novo-episodio.ps1 -Numero 10 -Lugar padaria
 ```
 
-Cria `duck/episodio-10` já com a cidade. Falta preencher `episodio.js` (duração e hora de cada palavra) e `cenas.js` (as tomadas), e salvar a narração em `saida/audio/`.
+Cria `duck/episodio-10` já com a cidade. Falta preencher `episodio.js` (duração, marcador e hora de cada palavra) e `cenas.js` (as tomadas), e salvar a narração em `saida/audio/`.
 
-## Abertura variável
+## Abertura (0 a 3 s)
 
-Os 3 primeiros segundos são uma cena própria da regra do episódio, escrita com `abertura({ lugar, camera, pose, regra })`:
+Sem placa de nome e sem carimbo. A tela inteira é a cobrança acontecendo, com o marcador no cenário, legenda pequena e a regra falada (13 a 16 palavras). Ela é escrita com `abertura({ lugar, camera, pose, regra })`:
 
-- **Câmeras**: `chao`, `queda`, `olho` (só na avenida), `corrida`, `volta` (só em lugar aberto), `espia`, `cara`, `teto`, `frente`.
+- **Câmeras**: `lance` (mostra a cena inteira, a melhor para a cobrança), `chao`, `queda`, `olho` (só na avenida), `corrida`, `volta` (só em lugar aberto), `espia`, `cara`, `teto`, `frente`.
 - **Poses do Duck**: `aceno`, `corre`, `desafio`, `encolhido`, `assustado`, `congelado`, `aponta`, `segredo`, `empurra`, `livre`.
-- **regra**: as peças e pessoas que mostram a regra daquele episódio.
+- **regra**: as peças e pessoas que mostram a cobrança.
 
-O programa não gera o vídeo se faltar o carimbo, se os 3 primeiros segundos não forem de abertura, ou se a abertura parecer com uma anterior. Para a trava funcionar, depois de cada episódio some a linha dele na lista `USADAS` de `duck/cidade/aberturas.js`.
+## Ritmo, cor e som (RITMO-VIRAIS.md)
 
+- **Cortes**: escreva uma tomada por frase. O programa recorta cada uma em planos de 1,2 a 1,5 s, mudando o enquadramento.
+- **Legenda**: pequena, no terço inferior, até 4 palavras por vez.
+- **Marcador**: `EP.marcador` é a placa "VOCÊ DEVE" no cenário. Cada mudança de valor toca um ding.
+- **Cor**: saturação ajustada no `motor.js` (média 0,52 nas fotos da demonstração).
+- **Som**: `trilha.js` cria a cama contínua a -30 dB e os efeitos (impacto, pop, whoosh, ding, tensão, som de volta ao começo). Tensão e impacto entram por `EP.efeitos`.
+
+O programa não gera o vídeo se: houver carimbo; faltar marcador, lugar principal, cobrança na abertura ou a regra falada; o lugar principal ou a abertura repetirem o episódio anterior; o ritmo ficar fora de 40 a 48 cortes por minuto ou algum plano passar de 3 s. Depois de cada episódio, some a linha dele na lista `USADAS` de `aberturas.js`.
+
+A velocidade da fala (250 a 280 palavras por minuto) depende do roteiro e da narração, não do programa. O vídeo segue em 30 quadros por segundo.
 ## Arquivos
 
 | Arquivo | O que tem |
@@ -49,6 +58,7 @@ O programa não gera o vídeo se faltar o carimbo, se os 3 primeiros segundos n�
 | `direcao.js` | câmera, gente na rua, filas e efeitos |
 | `motor.js` | desenho 3D: luz, climas, nuvens, asfalto molhado, concreto, tijolo |
 | `duck.js`, `elenco.js` | o Duck e o elenco |
-| `montagem.js`, `som.js`, `filme.js`, `render.ps1` | sincronia com a voz, som, legenda e geração do vídeo |
+| `montagem.js`, `som.js`, `filme.js`, `render.ps1` | sincronia com a voz, cortes, legenda e geração do vídeo |
+| `trilha.js` | cama de som e efeitos |
 | `episodio.js`, `cenas.js` | a demonstração, que serve de exemplo |
 | `novo-episodio.ps1` | começa um episódio novo |
