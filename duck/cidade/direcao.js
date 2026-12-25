@@ -60,7 +60,7 @@ function cena(frase, onde, [tipo, x = 0, z = 0, y], atores, o = {}) {
     TT = t; KK = k; const dentro = INTERNOS.has(onde), base = onde === 'avenida' ? avenida(t, o.m ? o.m(k) : {}) : dentro ? [lugar(onde)] : fora(onde, t), g = onde === 'avenida' || onde === 'beco' ? lado * 0.6 : lado;
     const c = QUADRO[tipo](k, x, z, y, g); if (o.treme) treme(c, t, o.treme);
     return { ...(dentro ? DENTRO : {}), ...(o.clima ? { clima: o.clima } : {}), L: [...base, ...atores(t, k)].flat(Infinity), c };
-  }];
+  }, o.som];
 }
 const Po = n => POSES[n](TT), Mk = (x, z, g = 0, s = 1) => por('regra', M.t(x, 0, z), M.ry(g), M.s(s));
 // pessoa deitada (dormindo ou caída) e pessoa suspensa por um fio

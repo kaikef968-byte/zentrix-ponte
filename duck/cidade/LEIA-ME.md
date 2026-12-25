@@ -40,7 +40,7 @@ Sem placa de nome e sem carimbo. A tela inteira é a cobrança acontecendo, com 
 
 - **Cortes**: escreva uma cena por frase com `cena('Primeiras palavras', lugar, enquadramento, atores)`. O programa divide as cenas mais longas até dar cerca de 44 cortes por minuto, mudando o enquadramento.
 - **Legenda**: pequena, no terço inferior, uma palavra por vez, no tempo da narração. Os tempos saem de `render.ps1 -Analise` (`som.js` acha os vales entre as frases) e vão para `EP.palavras`.
-- **Marcador**: `EP.marcador` é a placa "VOCÊ DEVE" no cenário. Cada mudança de valor toca um ding.
+- **Marcador**: `EP.marcador` é a placa "VOCÊ DEVE" no cenário. 
 - **Cor**: saturação ajustada no `motor.js` (média 0,52 nas fotos da demonstração).
 - **Som**: `trilha.js` cria a cama contínua a -30 dB e os efeitos (impacto, pop, ding, tensão, som de volta ao começo). **Sem whoosh.** Tensão e impacto entram por `EP.efeitos`, por segundo ou pela frase da narração.
 

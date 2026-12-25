@@ -88,7 +88,7 @@ async function exportar(cv, aviso, total = QUADROS, gpu = false, som = null) {
     cena3d = document.createElement('canvas'); cena3d.width = cv.width; cena3d.height = cv.height; tela2d = cv.getContext('2d', { alpha: false });
     conferirAbertura(C); // os 3 primeiros segundos tem que ser uma abertura nova (aberturas.js)
     conferirRitmo(C);
-    iniciarMotor(cena3d); montarCidade(); montarDuck(); montarElenco(); montarLugares(); montarObjetos();
+    iniciarMotor(cena3d); montarCidade(); montarDuck(); montarElenco(); montarLugares(); montarObjetos(); sincronizarMarcador(); atual = -1; valorAtual = null;
     if (arg.has('analise')) {
       const r = alinhar(EP.palavras.map(p => p[1]), misturar(await lerNarracao()));
       await manda('/log', JSON.stringify({ dur: r.dur, trechos: r.trechos, t: r.t.map(v => +v.toFixed(2)) })); return void await manda('/fim', 'ok');

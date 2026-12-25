@@ -56,7 +56,7 @@ function conferirAbertura(C) {
   if (EP.livre) return; // só a demonstração da cidade usa isto
   if (EP.carimbo) throw new Error('Sem carimbo nem placa de nome na abertura: tire EP.carimbo.');
   if (!EP.marcador || !EP.marcador.valores.length) throw new Error('Falta o marcador no cenário (EP.marcador).');
-  const antes = USADAS.filter(u => u[0] < EP.numero), ultimo = antes.length ? antes[antes.length - 1] : null;
+  const antes = USADAS.filter(u => +u[0] < +EP.numero), ultimo = antes.length ? antes[antes.length - 1] : null;
   if (!LUGARES[EP.lugar] && EP.lugar !== 'avenida') throw new Error('Diga o lugar principal do episódio (EP.lugar).');
   if (ultimo && EP.lugar === ultimo[4]) throw new Error(`O lugar principal "${EP.lugar}" é o mesmo do episódio ${ultimo[0]}.`);
   const minhas = C.filter(c => c.ini < 2.95).map(c => { if (!c.faz.abertura) throw new Error(`A tomada ${c.cena} está nos 3 primeiros segundos e não é uma abertura.`); return c.faz.abertura; });

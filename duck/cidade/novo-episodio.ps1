@@ -17,7 +17,6 @@ const EP = {
   duracao: 0, // segundos da narracao (alvo: 120 a 155)
   lugar: '$Lugar', // lugar principal: diferente do episodio anterior
   marcador: { titulo: 'VOCE DEVE', valores: [[0, 'R$ 5']] }, // placa no cenario; some um [segundo, valor] a cada cobranca (4 a 6 por minuto)
-  efeitos: [], // [segundo, 'tensao'] no perigo e [segundo, 'impacto'] na virada
   placas: {}, // 13: ['PROIBIDO|...', '#b81c18', '#f4efe8'] troca uma placa so neste episodio
   destaque: /PROIBIDO/,
   palavras: [] // [segundo, 'palavra']

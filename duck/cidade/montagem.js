@@ -7,7 +7,7 @@ if (EP.marcador) EP.marcador.valores = EP.marcador.valores.map(([q, v]) => [type
 let desde = 0, AGORA = 0; // AGORA = segundo do filme que esta sendo desenhado
 const contados = T => 9 * lim((T - EP.contagem[0]) / (EP.contagem[1] - EP.contagem[0]), 0, 1); // segundos ja contados pelo relogio da praca (para no 9)
 function quando(frase) { const f = limpa(frase).split(/\s+/); for (let i = desde; i <= FALA.length - f.length; i++) if (f.every((w, j) => FALA[i + j] === w)) { desde = i + 1; return EP.palavras[i][0]; } throw new Error('Frase fora da narração ou da ordem: ' + frase); }
-const C = TOMADAS.map(([frase, faz], n) => ({ cena: n + 1, frase, faz, ini: typeof frase === 'number' ? frase : Math.max(0, quando(frase) - 0.08) })); C[0].ini = 0;
+const C = TOMADAS.map(([frase, faz, som], n) => ({ cena: n + 1, frase, faz, som, ini: typeof frase === 'number' ? frase : Math.max(0, quando(frase) - 0.08) })); C[0].ini = 0;
 C.forEach((c, i) => { c.i = i; c.fim = i + 1 < C.length ? C[i + 1].ini : EP.duracao; c.dur = c.fim - c.ini; });
 /* RITMO: toda tomada mais longa que ~2 s é recortada em planos de 1,2 a 1,5 s, mudando o enquadramento a cada corte. */
 const CORTES_MIN = 44, cortesDe = c => c.n;
@@ -32,3 +32,30 @@ function montar(c, t) {
   const r = c.faz(t, c.dur, lim(t / c.dur, 0, 1)), sol = V.norm(r.sol || [-0.62, 1.0, 0.72]); DIR_SOL.forEach((_, i) => { DIR_SOL[i] = sol[i]; }); CLIMA = CLIMAS[r.clima || 'dia']; CENTRO = r.centro || [0, 3, -9];
   const cam = recortar(r.c, c, t, r.clima === 'dentro'); cam.olho[1] += 0.08 * Math.sin(t * 0.9); return { lista: r.L, cam };
 }
+/* EFEITOS: cada um nasce de algo que aparece na tela. */
+/* A placa mudou NA IMAGEM? Desenha os mesmos quadros com o valor antigo e com o novo e conta os pixels que
+   mudaram acima da legenda: placa escondida, fora do quadro ou pequena demais não conta. */
+const MUDOU_MIN = 90, PASSO = 0.3, ESPERA = 6; // pixels numa miniatura 135x240; segundos entre amostras; até quando vale o ding
+function fotografar(tempos, valor) {
+  const mini = fotografar.tela ||= Object.assign(document.createElement('canvas'), { width: 135, height: 240 }), g = mini.getContext('2d', { willReadFrequently: true });
+  pintarPlacas(EP.marcador.titulo + '|' + valor);
+  return tempos.map(t => { const c = C.find(c => t < c.fim) || C[C.length - 1]; T.fixaPronta = false; c.placas = false; const f = montar(c, Math.max(0, t - c.ini)); desenhar(f.lista, f.cam, t); g.drawImage(cena3d, 0, 0, 135, 240); return g.getImageData(0, 0, 135, 170).data; });
+}
+const diferentes = (p, q) => { let n = 0; for (let i = 0; i < p.length; i += 4) if (Math.abs(p[i] - q[i]) + Math.abs(p[i + 1] - q[i + 1]) + Math.abs(p[i + 2] - q[i + 2]) > 90) n++; return n; };
+/* Cada mudança de valor passa a acontecer com a placa na tela, e só essa toca ding. Se a placa não aparece
+   logo depois, o número muda calado. */
+const DINGS = [];
+function sincronizarMarcador() { // roda uma vez, antes de desenhar o filme
+  if (!EP.marcador) return;
+  const V_ = EP.marcador.valores;
+  for (let k = 1; k < V_.length; k++) {
+    const antes = V_[k - 1][1], depois = V_[k][1], ini = Math.max(V_[k][0], V_[k - 1][0] + 0.1), fim = Math.min(ini + ESPERA, k + 1 < V_.length ? V_[k + 1][0] : EP.duracao - 1.5), tempos = [];
+    for (let t = ini; t < fim; t += PASSO) tempos.push(t);
+    if (antes === depois || tempos.length < 3) continue;
+    const a = fotografar(tempos, antes), b = fotografar(tempos, depois), muda = a.map((p, i) => diferentes(p, b[i]) >= MUDOU_MIN);
+    const i = muda.findIndex((_, i) => muda[i] && muda[i + 1] && muda[i + 2]);
+    if (i >= 0) { V_[k] = [tempos[i + 1], depois]; DINGS.push(tempos[i + 1]); }
+  }
+}
+// cena('frase', ..., { som: 'pop' }) ou { som: ['impacto', 0.5] } (0.5 = no meio da cena, quando a ação acontece)
+const somDasCenas = () => C.filter(c => c.som).map(c => { const [nome, q = 0] = [c.som].flat(); if (!['pop', 'tensao', 'impacto'].includes(nome)) throw new Error('Som de cena inválido (pop, tensao ou impacto): ' + nome); return [c.ini + c.dur * q, nome]; });

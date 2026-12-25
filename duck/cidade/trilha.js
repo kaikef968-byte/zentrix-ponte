@@ -3,7 +3,8 @@
    - cama: ronco grave da cidade, chiado de rua e uma batida abafada, a uns -30 dB: nunca há silêncio;
    - abertura: impacto no quadro 1 e um estalo na primeira troca de plano;
    - SEM WHOOSH (correção do Kaique, 25/12/2026); pop só em ação importante;
-   - ding quando o marcador muda; tensao e impacto onde EP.efeitos pedir; som de volta ao começo no fim. */
+   - depois da abertura, efeito só com evento na tela: ding quando a placa do marcador muda à vista; pop (ação importante),
+     tensao (perigo) e impacto (virada) vêm da própria cena, com { som }; som de volta ao começo no fim. */
 
 const NIVEL_CAMA = -30; // dB
 
@@ -41,9 +42,9 @@ function cama(n) {
 function marcacoes(cenas) {
   const L = [[0.02, 'impacto']], primeiro = cenas.length ? cortesDe(cenas[0]) : 1;
   L.push([primeiro > 1 ? cenas[0].dur / primeiro : 1.5, 'pop']);
-  for (const [t] of (EP.marcador ? EP.marcador.valores : []).slice(1)) L.push([t, 'ding']);
-  // EP.efeitos: [segundo ou 'começo da frase', nome] — pop em ação importante, tensão no perigo, impacto na virada
-  for (const [q, nome] of EP.efeitos || []) L.push([typeof q === 'number' ? q : segundoDe(q), nome]);
+  if (EP.efeitos) throw new Error('EP.efeitos não existe mais: ponha { som } na cena que mostra o evento.');
+  for (const t of DINGS) L.push([t, 'ding']);
+  L.push(...somDasCenas());
   L.push([EP.duracao - 1.1, 'loop']);
   return L.sort((a, b) => a[0] - b[0]);
 }
