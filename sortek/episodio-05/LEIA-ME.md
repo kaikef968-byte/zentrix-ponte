@@ -4,10 +4,10 @@ Feito em 25/12/2026, em código, com o ritmo novo do `RITMO-VIRAIS.md`: 18 cenas
 
 - Abertura: no corredor de casa, o Sortek vem andando de costas com o relógio da parede girando ao contrário. Sem placa de nome e sem carimbo.
 - Ritmo: 43,4 cortes por minuto.
-- Som: cama contínua, 22,8 efeitos por minuto, volume geral perto de -14 LUFS, sem silêncio.
+- Som: cama contínua, 13,4 efeitos por minuto, sem whoosh, volume geral perto de -14 LUFS, sem silêncio.
 - A narração foi mantida como veio. Ela é mais lenta que as 250 a 280 palavras por minuto do `RITMO-VIRAIS.md`.
 
-Render completo no PC do Kaique (vídeo integrado): 2 min 6 s.
+Render completo no PC do Kaique (vídeo integrado): 2 min 25 s.
 
 ## Gerar o vídeo
 
